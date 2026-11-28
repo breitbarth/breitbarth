@@ -1,1 +1,26 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Territory Intelligence | Aaron Breitbarth</title><link rel="stylesheet" href="../site.css"><nav><a href="../">← Home</a> · <a href="../projects/">Projects</a> · <a href="../field-notes/">Field Notes</a></nav><main><h1>Territory Intelligence</h1><p>Explore a fictional field sales territory. All data are synthetic; no employer or customer records are used.</p><label>Territory <select id="area"><option>All</option><option>North</option><option>West</option><option>Central</option></select></label><label><input type="checkbox" id="ready"> Show only serviceable locations</label><div class="grid" id="metrics" aria-live="polite"></div><section><h2>Assignment queue</h2><div style="overflow:auto"><table><thead><tr><th>Area</th><th>Locations</th><th>Eligible</th><th>Attempts</th><th>Contacts</th><th>Sales</th></tr></thead><tbody id="rows"></tbody></table></div></section><p>Eligibility precedes assignment. Contact rate = contacts / attempts; close rate = sales / contacts. Counts represent illustrative aggregate activity, not unique customers.</p></main><script>const data=[['North',80,50,40,22,8],['West',120,90,75,38,15],['Central',65,0,0,0,0],['Central',40,40,30,15,5]];const by=id=>document.getElementById(id);function render(){const rows=data.filter(r=>(by('area').value==='All'||r[0]===by('area').value)&&(!by('ready').checked||r[2]>0));const totals=[1,2,3,4,5].map(i=>rows.reduce((a,r)=>a+r[i],0));const [n,e,a,c,s]=totals;const pct=(x,y)=>y?(100*x/y).toFixed(1)+'%':'N/A';by('metrics').innerHTML=[['Eligible',e],['Not eligible',n-e],['Contact rate',pct(c,a)],['Close rate',pct(s,c)],['Sales',s]].map(([k,v])=>'<div class="metric">'+k+'<strong>'+v+'</strong></div>').join('');by('rows').innerHTML=rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}by('area').onchange=by('ready').onchange=render;render()</script></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Territory Intelligence | Aaron Breitbarth</title><link rel="stylesheet" href="../site.css"><nav><a href="../">← Home</a> · <a href="../projects/">Projects</a> · <a href="../field-notes/">Field Notes</a></nav><main><h1>Territory Intelligence</h1><p>Explore a fictional field sales territory. All data are synthetic; no employer or customer records are used.</p><p>Try Central first to see how a group with no eligible locations affects the assignment queue.</p><p><a href="?area=central">Open Central scenario</a> · <a href="?">Reset filters</a></p><label>Territory <select id="area"><option>All</option><option>North</option><option>West</option><option>Central</option></select></label><label><input type="checkbox" id="ready"> Show only groups with eligible locations</label><div class="grid" id="metrics" aria-live="polite"></div><section><h2>Assignment queue</h2><div style="overflow:auto"><table><thead><tr><th>Area</th><th>Locations</th><th>Eligible</th><th>Attempts</th><th>Contacts</th><th>Sales</th></tr></thead><tbody id="rows"></tbody></table></div></section><p>Eligibility precedes assignment. Contact rate = contacts / attempts; close rate = sales / contacts. Counts represent illustrative aggregate activity, not unique customers.</p></main><script>const data=[['North',80,50,40,22,8],['West',120,90,75,38,15],['Central',65,0,0,0,0],['Central',40,40,30,15,5]];const by=id=>document.getElementById(id);function render(){const rows=data.filter(r=>(by('area').value==='All'||r[0]===by('area').value)&&(!by('ready').checked||r[2]>0));const totals=[1,2,3,4,5].map(i=>rows.reduce((a,r)=>a+r[i],0));const [n,e,a,c,s]=totals;const pct=(x,y)=>y?(100*x/y).toFixed(1)+'%':'N/A';by('metrics').innerHTML=[['Eligible',e],['Not eligible',n-e],['Contact rate',pct(c,a)],['Close rate',pct(s,c)],['Sales',s]].map(([k,v])=>'<div class="metric">'+k+'<strong>'+v+'</strong></div>').join('');by('rows').innerHTML=rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}const area = by('area');
+const ready = by('ready');
+
+function readFilters() {
+  const params = new URLSearchParams(location.search);
+  const requestedArea = params.get('area');
+  const option = Array.from(area.options).find(item => item.value.toLowerCase() === requestedArea);
+  area.value = option?.value ?? 'All';
+  ready.checked = params.get('eligible') === '1';
+  render();
+}
+
+function updateFilters() {
+  const url = new URL(location.href);
+  if (area.value === 'All') url.searchParams.delete('area');
+  else url.searchParams.set('area', area.value.toLowerCase());
+  if (ready.checked) url.searchParams.set('eligible', '1');
+  else url.searchParams.delete('eligible');
+  history.replaceState(history.state, '', url);
+  render();
+}
+
+area.addEventListener('change', updateFilters);
+ready.addEventListener('change', updateFilters);
+addEventListener('popstate', readFilters);
+readFilters();</script></html>
