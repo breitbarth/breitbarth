@@ -6,7 +6,7 @@ I lead field sales teams and build tools that help them decide where to sell, wh
 
 ## Try something I built
 
-**Territory Intelligence** is a dashboard for a fictional sales territory. Pick North, West, or Central to see how many locations can be served and how contact rates, close rates, and sales change. [Open the dashboard](https://breitbarth.github.io/breitbarth/lab/territory.html) · [View the source](docs/lab/territory.html)
+**Territory Intelligence** is a dashboard for a fictional sales territory. Start with Central: turn on the eligibility filter to see which group drops out of the assignment queue. Copy the page address to share the same view. [Open the Central scenario](https://breitbarth.github.io/breitbarth/lab/territory.html?area=central). [Open the dashboard](https://breitbarth.github.io/breitbarth/lab/territory.html) · [View the source](docs/lab/territory.html)
 
 ## More of my work
 
