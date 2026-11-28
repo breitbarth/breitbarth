@@ -1,39 +1,21 @@
 # Aaron Breitbarth
 
-**Sales leadership · Revenue operations · Behavioral economics · Data analytics**
+I lead field sales teams and build tools that help them decide where to sell, who to coach, and what to measure. In regional field sales, I led teams of up to 14 and helped launch new territories with survey and construction teams.
 
-I build systems for people, places and the wonderfully unpredictable space between them. My work connects field leadership, data analysis and curiosity about human behavior. 
+**[Try the territory dashboard](https://breitbarth.github.io/breitbarth/lab/territory.html) · [Explore my portfolio](https://breitbarth.github.io/breitbarth/) · [Contact me on LinkedIn](https://www.linkedin.com/in/abreitbarth/)**
 
-*Curiosity is a competitive advantage.*
+## Try something I built
 
-## The Curiosity Cabinet
-Original research questions, working hypotheses and the examples that inspired them.
+**Territory Intelligence** is a dashboard for a fictional sales territory. Pick North, West, or Central to see how many locations can be served and how contact rates, close rates, and sales change. [Open the dashboard](https://breitbarth.github.io/breitbarth/lab/territory.html) · [View the source](docs/lab/territory.html)
 
-- [The Knot](research/the-knot.md) — where can an actor inside a system change its configuration?
-- [Thought Math](thought-math/README.md) — how do representations change what minds can think?
-- [Social Cymatics](research/social-cymatics.md) — can repeated behavior reshape the rules organizing it?
-- [Human Solvency](research/human-solvency.md) — what makes physical capacity usable?
-- [Research collection](research/README.md) · [Intellectual history](research/INTELLECTUAL_HISTORY.md) · [Worked examples](research/EXAMPLES.md)
+## More of my work
 
-## The Engine Room
-- [Job Search Operating System](career/README.md) — repeatable, evidence-driven career workflow.
-- [Resume engineering](career/RESUME_ENGINEERING.md) — traceable accomplishments, relevance scoring and quality checks.
-- [Project standards](PROJECT_STANDARD.md) · [Reusable template](templates/README.md) · [Backlog](PROJECT_BACKLOG.md)
+- **Field Sales Playbook.** How I approach opening a territory, hiring reps, and coaching a team. [Read the field notes](field-notes/README.md)
+- **Tune the Show.** An audio prototype that compares three mixes of the same recording to see which makes the singer easier to hear. [Read about the prototype](https://github.com/breitbarth/tune-the-show)
+- **Thought Math.** A browser experiment that shows the same number pattern as an equation, a sequence, and a picture. [Explore the research and demo source](thought-math/README.md)
 
-## The Playground
-Try an idea rather than just reading about it. Standalone browser demonstration source; browser testing remains pending.
-- [Thought Math: Representation Laboratory](docs/lab/representation.html)
-- [Thought Reserve: two fictional models](docs/lab/reserve.html)
+[Full project index](PORTFOLIO.md) · [Research notes](research/README.md) · [Career tools](career/README.md) · [Development principles](AI_USAGE.md)
 
-## Field Notes
-[Sales leadership methods](field-notes/README.md) — territory activation, recruiting, coaching, training and feedback. Led regional field sales teams of up to 14 people, coordinated territory launches with survey and construction, and developed onboarding and performance-management routines.
+## Get in touch
 
-## The Library
-[Historical repository guide](https://github.com/breitbarth/busywork) · [Machine learning workshop](https://github.com/breitbarth/AzureML) · [Natural language processing workshop](https://github.com/breitbarth/Intro_to_NLP). Upstream and coursework attribution retained.
-
-## How I work
-Process · Problem · Example · Impact · Confirm · Relevant features. I distinguish demonstrated outcomes from hypotheses and preserve original contributions. [AI-assisted development principles](AI_USAGE.md) · [Contribution guidance](CONTRIBUTING.md) · [Full portfolio](PORTFOLIO.md)
-
-Python · Structured Query Language (SQL) · Geographic information systems (GIS) · Power BI · Linux · Docker · Human-computer interaction.
-
-Open to sales leadership, sales operations, analytics and product-oriented opportunities.
+I'm open to sales leadership, revenue operations, analytics, and product opportunities. [Connect with me on LinkedIn](https://www.linkedin.com/in/abreitbarth/).
