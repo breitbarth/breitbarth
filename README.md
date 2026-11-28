@@ -16,7 +16,7 @@ Explore a fictional sales territory by area and service eligibility. Start in Ce
 
 Listen to different mixes of the same recording to see what makes the singer easier to hear. The Overhear experiment asks whether you’d stay with the song after hearing a missed note.
 
-[Explore Tune the Show](https://github.com/breitbarth/tune-the-show)
+[Read the Tune the Show listening question](https://gist.github.com/breitbarth/eb8809da0d086c5a84bee8ba3389498c)
 
 ## <img src="docs/assets/curiosity.png" width="30" height="30" alt=""> The Curiosity Cabinet
 
