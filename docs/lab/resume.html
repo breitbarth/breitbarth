@@ -1,3 +1,121 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resume Engineering | Aaron Breitbarth</title><link rel="stylesheet" href="../site.css"><nav><a href="../">← Home</a> · <a href="../projects/">Projects</a> · <a href="../field-notes/">Field Notes</a></nav><main><h1>Resume Engineering</h1><p>A transparent keyword coverage aid, not an applicant tracking system or prediction of hiring outcomes. Everything stays in your browser.</p><label>Job requirements (one phrase per line)<textarea id="req" rows="5">territory strategy
-coaching
-data analysis</textarea></label><label>Resume evidence<textarea id="cv" rows="7" placeholder="Paste anonymized accomplishment statements"></textarea></label><button id="run">Compare evidence</button><section id="out" aria-live="polite">Enter evidence to begin.</section></main><script>document.getElementById('run').onclick=()=>{const norm=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();const terms=[...new Set(document.getElementById('req').value.split(/\n/).map(norm).filter(Boolean))];const cv=' '+norm(document.getElementById('cv').value)+' ';const hits=terms.filter(t=>cv.includes(' '+t+' '));const out=document.getElementById('out');out.replaceChildren();const h=document.createElement('h2');h.textContent=terms.length?hits.length+' / '+terms.length+' exact phrases found':'Add at least one requirement';out.append(h);for(const t of terms){const p=document.createElement('p');p.textContent=(hits.includes(t)?'Found: ':'Review: ')+t;out.append(p)}const p=document.createElement('p');p.textContent='Review each match for genuine, relevant evidence. Never add experience you do not have.';out.append(p)}</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a tailored résumé, plain application text, and a separate web profile from work you can show. Read screenshots and edit the results in your browser.">
+  <meta name="theme-color" content="#153e3d">
+  <title>Résumé Machine | Aaron Breitbarth</title>
+  <link rel="stylesheet" href="resume/studio.css">
+</head>
+<body>
+  <a href="#workspace" class="skip">Skip to workspace</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="brand" href="../"><span class="monogram" aria-hidden="true">AB</span> People, Places &amp; Patterns</a>
+    <nav aria-label="Portfolio"><a href="../#play">Playground</a><a href="https://github.com/breitbarth/breitbarth/blob/main/career/RESUME_ENGINEERING.md">Method</a></nav>
+  </div></header>
+  <main class="wrap" id="workspace">
+    <header class="intro">
+      <div><h1>Résumé Machine</h1><p>Start with a job in your own words. Show what you did, what changed, and where someone can see the work.</p></div>
+      <div class="draft-tools"><button id="loadDraft">Open draft</button><button id="saveDraft">Save draft</button><input id="draftFile" type="file" accept=".json,application/json" hidden></div>
+    </header>
+    <div class="examplebar"><p id="draftLabel">Exploring Aaron’s public example</p><div><button class="text-button" id="example">Load public example</button><button class="text-button" id="blank">Start blank</button></div></div>
+    <noscript><p>Enable JavaScript to edit a résumé. You can also <a href="../resume/">read the public professional profile</a>.</p></noscript>
+    <div class="layout">
+      <section class="editor" aria-label="Draft editor">
+        <nav class="editor-tabs" aria-label="Editor sections">
+          <button type="button" data-panel="opportunity" aria-pressed="true">Opportunity</button>
+          <button type="button" data-panel="evidence" aria-pressed="false">Evidence</button>
+          <button type="button" data-panel="design" aria-pressed="false">Design</button>
+        </nav>
+        <div class="panel" id="opportunity">
+          <h2>The opportunity</h2>
+          <label>Job title or rough idea<input id="targetTitle" placeholder="Something in growth" autocomplete="off"></label>
+          <label>Job description or tasks<textarea id="req" rows="5" placeholder="Paste a posting, type a description, or list the things you would do."></textarea></label>
+          <div class="drop" data-drop="brief" tabindex="0" role="group" aria-label="Paste or drop a job screenshot">
+            <span class="upload-glyph" aria-hidden="true">↥</span><div><strong>Use a job screenshot</strong><span>Paste, drop, or <button class="inline" data-upload="brief">choose an image</button>.</span></div>
+          </div>
+          <details><summary>Company, recruiter &amp; referral</summary><div class="inside">
+            <label>Company<input id="company" placeholder="Company or organization"></label>
+            <label>Recruiter<input id="recruiter" placeholder="Name or recruiting firm"></label>
+            <label>Referral source<input id="referral" placeholder="Person, community, event, or publication"></label>
+          </div></details>
+          <section class="subsection"><h3>What the brief calls for</h3><div id="matchSummary"></div><div id="matches"></div></section>
+        </div>
+        <div class="panel" id="evidence" hidden>
+          <h2>Your evidence</h2>
+          <p class="hint">Add work you can explain in an interview. Each entry has its own application and public-profile controls.</p>
+          <details id="identityDetails"><summary>Name, headline &amp; introduction</summary><div class="inside">
+            <label>Name<input id="personName" autocomplete="name"></label>
+            <label>Application headline<input id="headline" placeholder="Your professional focus"></label>
+            <label>Application summary<textarea id="bio" rows="3" placeholder="What do you do, for whom, and with what result?"></textarea></label>
+            <label>Application contact line<input id="contact" placeholder="City · email · phone or professional link"></label>
+            <label>Public headline<input id="webHeadline" placeholder="How you want to be introduced online"></label>
+            <label>Public introduction<textarea id="webBio" rows="3" placeholder="What do you make, write, or build?"></textarea></label>
+          </div></details>
+          <div class="subsection"><div class="section-head"><h3>Evidence bank</h3><button class="primary small" id="addEntry">Add entry</button></div><div id="entries"></div></div>
+          <details id="bulkDetails"><summary>Paste a résumé or import evidence</summary><div class="inside">
+            <label>Accomplishments<textarea id="cv" rows="5" placeholder="Paste one accomplishment per line. You can edit titles and group them after import."></textarea></label>
+            <div class="button-row"><button id="importLines">Add as draft entries</button><button id="run">Compare with brief</button><button data-upload="evidence">Read an image</button></div>
+            <p class="hint">Each imported line starts in your evidence bank for review.</p>
+          </div></details>
+        </div>
+        <div class="panel" id="design" hidden>
+          <h2>Design the résumé</h2>
+          <label>Whose visual cues should lead?<select id="styleSource">
+            <option value="company">Company</option><option value="recruiter">Recruiter</option><option value="role">Position</option><option value="referral">Referral source</option>
+          </select></label>
+          <p id="cueNote" class="hint"></p>
+          <div class="drop compact" data-drop="style" tabindex="0" role="group" aria-label="Paste or drop a visual reference">
+            <span class="upload-glyph" aria-hidden="true">◩</span><div><strong>Match a visual reference</strong><span>Paste, drop, or <button class="inline" data-upload="style">choose a logo or screenshot</button>.</span></div>
+          </div>
+          <div id="swatches" class="swatches"></div>
+          <div class="accent-field"><label for="color">Accent color</label><div class="color-line"><input type="color" id="color"><input id="hexColor" aria-label="Accent hexadecimal color" type="text" inputmode="text" maxlength="7" pattern="#[0-9A-Fa-f]{6}"><button class="inline" id="autoColor" type="button">Use suggested color</button></div></div>
+          <p id="inkNote" class="hint"></p>
+          <label>Type treatment<select id="font">
+            <option value="auto">Follow the selected cue</option><option value="editorial">Editorial serif</option><option value="humanist">Humanist sans serif</option><option value="analytical">Analytical sans serif</option>
+          </select></label>
+          <p id="typeNote" class="hint"></p>
+          <div id="sizes" class="size-grid">
+            <label>Name (pt)<input type="number" id="nameSize" min="20" max="48"></label>
+            <label>Headings (pt)<input type="number" id="headingSize" min="11" max="20"></label>
+            <label>Body (pt)<input type="number" id="bodySize" min="10" max="15" step="0.5"></label>
+          </div>
+        </div>
+      </section>
+      <section class="output" aria-label="Output preview">
+        <div class="output-top"><h2>Live preview</h2><span id="included"></span></div>
+        <nav class="mode-tabs" aria-label="Output versions">
+          <button data-mode="human" aria-pressed="true">Designed résumé</button><button data-mode="application" aria-pressed="false">Application text</button><button data-mode="web" aria-pressed="false">Web profile</button>
+        </nav>
+        <p id="modeNote" class="mode-note"></p>
+        <div class="desk"><iframe id="preview" title="Résumé or profile preview" sandbox="allow-same-origin allow-modals allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe><div class="empty" id="empty" hidden><h3>Your draft starts here</h3><p id="emptyText"></p><button id="goEvidence">Open evidence</button></div></div>
+        <div class="export-bar"><button class="primary" id="downloadOutput">Download résumé</button><button id="printOutput">Print / save PDF</button><button id="copyOutput">Copy text</button></div>
+      </section>
+    </div>
+    <footer><span>Built by <a href="../resume/">Aaron Breitbarth</a></span><span>Your draft stays in this tab. Save a draft to reopen it later.</span></footer>
+  </main>
+  <p role="status" id="status" class="toast" hidden></p>
+  <input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
+  <dialog id="entryDialog"><form id="entryForm">
+    <div class="dialog-head"><h2 id="entryDialogTitle">Evidence entry</h2><button type="button" class="quiet" data-close="entryDialog" aria-label="Close evidence editor">×</button></div>
+    <label>Kind of evidence<select id="entryKind"></select></label>
+    <label>Title, role, or work sample<input id="entryTitle" maxlength="240" placeholder="Territory Intelligence Dashboard"></label>
+    <label>Organization, role, stage, or dates<input id="entryDetail" maxlength="320" placeholder="Independent prototype · product design"></label>
+    <label id="bodyLabel">What you did and what happened<textarea id="entryBody" required rows="4"></textarea></label>
+    <label>Evidence link <span class="optional">(optional)</span><input id="entryUrl" type="url" placeholder="https://"></label>
+    <label>Private source note <span class="optional">(only in your saved draft)</span><input id="entrySource" placeholder="Report, date, or a note about how you checked it"></label>
+    <label class="check"><input type="checkbox" id="entryPrivate"> Include in my résumé and application text</label>
+    <label class="check"><input type="checkbox" id="entryPublic"> I approve this entry and its link for my public profile</label>
+    <div class="dialog-actions"><button type="button" class="text-button danger" id="removeEntry">Remove entry</button><button type="submit" class="primary">Save entry</button></div>
+  </form></dialog>
+  <dialog id="imageDialog">
+    <div class="dialog-head"><h2 id="imageTitle">Review image text</h2><button type="button" class="quiet" data-close="imageDialog" aria-label="Close image review">×</button></div>
+    <p class="hint" id="imageNote" role="status"></p>
+    <div id="imageColors"></div>
+    <label id="ocrLabel">Extracted text<textarea id="ocrText" rows="8"></textarea></label>
+    <div class="dialog-actions"><button type="button" data-close="imageDialog">Cancel</button><button type="button" class="primary" id="applyImage">Add to brief</button></div>
+  </dialog>
+  <script type="module" src="resume/studio.mjs"></script>
+</body>
+</html>

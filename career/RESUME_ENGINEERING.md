@@ -2,6 +2,8 @@
 
 Author and maintainer: Aaron Breitbarth. Working process, not a validated hiring intervention.
 
+[Try Résumé Machine](https://breitbarth.github.io/breitbarth/lab/resume.html) with a job title, a description, a task list, or a screenshot. It pairs the brief with an editable evidence bank and can export a designed résumé, application text, and a separate web profile.
+
 ## Process
 Role requirements → evidence inventory → relevance ranking → draft → verification → formatting → export → outcome review.
 
@@ -25,6 +27,12 @@ Action + scope + method + verified result. Example: Led regional field sales ope
 - Match keywords truthfully; do not fabricate experience or credentials.
 - Check every number against the evidence inventory.
 - Retain a version per role and log response and interview outcomes.
+
+## The three outputs
+
+The browser tool flags exact phrases, related wording, and gaps. A rough title supplies suggested areas to investigate. A person reviews the supporting entry and selects the material to include. The proposed weighted formula above remains available for a deeper manual review.
+
+The public web version uses its own headline, introduction, and individually approved entries. It can connect a byline to an article, a venture to its stage, and a professional profile to the work behind it. The downloaded page contains readable text, links, and matching structured data. Publishing it on a reachable website gives people and search tools an address to visit.
 
 ## Confirm
 Evaluate qualified application response and interview conversion, time spent, and factual error rate. Compare within similar role categories; avoid attributing changes to formatting alone.
