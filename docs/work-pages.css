@@ -1,11 +1,4 @@
-:root {
-  color-scheme: light;
-  --paper: #f7f4eb;
-  --ink: #202d2b;
-  --muted: #53645d;
-  --accent: #20594c;
-  --rule: #c9cfc2;
-}
+@import url("palette.css");
 * { box-sizing: border-box; }
 body {
   margin: 0;
@@ -22,7 +15,7 @@ nav, footer { padding-block: 1.25rem; }
 nav { border-bottom: 1px solid var(--rule); }
 nav a { font-weight: 650; }
 a { color: var(--accent); text-underline-offset: 0.16em; }
-a:focus-visible { outline: 3px solid #b86a31; outline-offset: 4px; }
+a:focus-visible { outline: 3px solid var(--copper); outline-offset: 4px; }
 header { padding: clamp(2.5rem, 7vw, 4.5rem) 0 2.25rem; }
 h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.12; }
 h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); letter-spacing: -0.045em; margin: 0 0 1rem; }

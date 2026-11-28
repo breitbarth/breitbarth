@@ -1,0 +1,13 @@
+/* Shared portfolio colors */
+:root {
+  color-scheme: light;
+  --paper: #fbf6eb;
+  --surface: #fffdf8;
+  --ink: #20313a;
+  --muted: #485860;
+  --rule: #d6cbc1;
+  --teal: #105e61;
+  --plum: #69365f;
+  --copper: #925024;
+  --accent: var(--teal);
+}

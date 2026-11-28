@@ -18,7 +18,7 @@ Listen to different mixes of the same recording to see what makes the singer eas
 
 [Explore Tune the Show](https://github.com/breitbarth/tune-the-show)
 
-## The Curiosity Cabinet
+## <img src="docs/assets/curiosity.png" width="30" height="30" alt=""> The Curiosity Cabinet
 
 ### The Knot
 
@@ -56,7 +56,7 @@ The intellectual history traces how these ideas developed. The worked examples s
 
 [Intellectual history](research/INTELLECTUAL_HISTORY.md) · [Worked examples](research/EXAMPLES.md)
 
-## The Engine Room
+## <img src="docs/assets/engine.png" width="30" height="30" alt=""> The Engine Room
 
 ### Sales Field Notes
 
