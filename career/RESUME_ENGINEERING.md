@@ -2,7 +2,7 @@
 
 Author and maintainer: Aaron Breitbarth. Working process, not a validated hiring intervention.
 
-[Try Résumé Machine](https://breitbarth.github.io/breitbarth/lab/resume.html) with a job title, a description, a task list, or a screenshot. It pairs the brief with an editable evidence bank and can export a designed résumé, application text, and a separate web profile.
+[Try Résumé Machine](https://breitbarth.github.io/breitbarth/lab/resume.html) with a job title, description, task list, or screenshot. It uses words from the job to suggest which résumé to send.
 
 ## Process
 Role requirements → evidence inventory → relevance ranking → draft → verification → formatting → export → outcome review.
@@ -29,6 +29,10 @@ Action + scope + method + verified result. Example: Led regional field sales ope
 - Retain a version per role and log response and interview outcomes.
 
 ## The three outputs
+
+The [Portfolio version](https://breitbarth.github.io/breitbarth/lab/resume.html?version=portfolio) leads with independent projects, ventures, and online work. The [Professional version](https://breitbarth.github.io/breitbarth/lab/resume.html?version=professional) leads with employment or publications when the brief asks for published work. Both include approved work history, skills, and credentials. You can assign any entry to either or both versions. A manual choice stays in place until you turn automatic recommendations back on.
+
+Both versions have a designed résumé and matching application text. Add LinkedIn and GitHub in the contact fields to include them in both. Text reflows on phones. Wording review links known software names to their publishers and flags internal product names for confirmation.
 
 The browser tool flags exact phrases, related wording, and gaps. A rough title supplies suggested areas to investigate. A person reviews the supporting entry and selects the material to include. The proposed weighted formula above remains available for a deeper manual review.
 

@@ -1,3 +1,5 @@
+import { entryAudience, validVersion, versionFor } from "./versions.mjs";
+
 export const kinds = {
   experience: ["Work experience", "Professional experience", "Experience"],
   content: ["Published content", "Selected publications and content", "Published content"],
@@ -57,7 +59,9 @@ export function blankDraft() {
   return {
     format: "resume-machine",
     version: 1,
-    person: { name: "", headline: "", bio: "", contact: "", webHeadline: "", webBio: "" },
+    versionChoice: "auto",
+    showTarget: false,
+    person: { name: "", headline: "", bio: "", contact: "", linkedin: "", github: "", portfolioHeadline: "", portfolioBio: "", webHeadline: "", webBio: "" },
     target: { title: "", brief: "", company: "", recruiter: "", referral: "" },
     evidence: [],
     design: {
@@ -81,6 +85,7 @@ export function newEntry(fields = {}) {
     url: "",
     source: "",
     inApplication: false,
+    resumeAudience: "default",
     isPublic: false,
     ...fields
   };
@@ -91,7 +96,11 @@ export function publicExample() {
     name: "Aaron Breitbarth",
     headline: "Field sales leadership and revenue operations",
     bio: "I lead field sales teams and build tools that help them decide where to sell, who to coach, and what to measure.",
-    contact: "Greater St. Louis, Missouri · github.com/breitbarth",
+    portfolioHeadline: "Field sales leader and independent product builder",
+    portfolioBio: "I build working demos from questions I meet in the field. My projects explore how managers choose sales territories and how listeners hear a live performance.",
+    contact: "Greater St. Louis, Missouri",
+    linkedin: "https://www.linkedin.com/in/abreitbarth/",
+    github: "https://github.com/breitbarth",
     webHeadline: "Field sales leader, writer, and independent builder",
     webBio:
       "I turn field sales problems into working demos and practical writing. My public work covers territory decisions, coaching, and early product experiments."
@@ -105,7 +114,7 @@ export function publicExample() {
       "experience",
       "Regional field sales leadership",
       "Eastern Missouri",
-      "Led field sales teams of up to 14 and coordinated with survey and construction teams to open new territories.",
+      "Moved from residential sales into field supervision. Planned coverage in Fulton and Osage Beach and coached representatives on questions customers raised at the door.",
       ""
     ],
     [
@@ -123,11 +132,18 @@ export function publicExample() {
       "https://github.com/breitbarth/breitbarth/tree/main/field-notes"
     ],
     [
+      "content",
+      "Skiing can be ‘good medicine’",
+      "United States Army · February 2014",
+      "Interviewed soldiers and recreation staff at Joint Base Lewis-McChord about adaptive skiing and snowboarding.",
+      "https://www.army.mil/article/120067/skiing_can_be_good_medicine"
+    ],
+    [
       "venture",
       "Tune the Show",
-      "Independent product experiment · listening question",
-      "Defined a listening experiment about a missed note in a live performance. The public brief explains what a listener would compare.",
-      "https://gist.github.com/breitbarth/eb8809da0d086c5a84bee8ba3389498c"
+      "Independent audio prototype",
+      "Built a listening test that compares three mixes of the same recording at matched loudness. It asks which mix makes the words easiest to follow.",
+      "https://github.com/breitbarth/tune-the-show"
     ],
     [
       "presence",
@@ -167,6 +183,8 @@ export function readDraft(raw) {
   if (raw?.format !== "resume-machine" || raw.version !== 1 || !Array.isArray(raw.evidence))
     throw new Error("Choose a version 1 Résumé Machine draft.");
   const d = blankDraft();
+  d.versionChoice = validVersion(raw.versionChoice) ? raw.versionChoice : "auto";
+  d.showTarget = raw.showTarget === true;
   for (const group of ["person", "target"])
     for (const key of Object.keys(d[group])) d[group][key] = string(raw[group]?.[key]);
   d.evidence = raw.evidence.map((item) => {
@@ -176,6 +194,8 @@ export function readDraft(raw) {
     e.url = safeLink(item.url);
     e.kind = own(kinds, item.kind) ? item.kind : "experience";
     e.inApplication = item.inApplication === true;
+    e.resumeAudience = validVersion(item.resumeAudience) || item.resumeAudience === "both"
+      ? item.resumeAudience : "default";
     e.isPublic = item.isPublic === true;
     return e;
   });
@@ -309,11 +329,15 @@ export function coverage(draft, extra = []) {
     })
   };
 }
-export function selectedEntries(draft, mode) {
+export function selectedEntries(draft, mode, version) {
   if (mode === "web") return draft.evidence.filter((e) => e.isPublic && e.body.trim());
+  const activeVersion = version || versionFor(draft);
   const items = briefItems(draft.target).items;
   return draft.evidence
-    .filter((e) => e.inApplication && e.body.trim())
+    .filter((e) => {
+      const audience = entryAudience(e);
+      return e.inApplication && e.body.trim() && (audience === "both" || audience === activeVersion);
+    })
     .map((entry, index) => {
       const score =
         matchScore(draft.target.title, entry).score * 2 +
@@ -382,9 +406,15 @@ export function textInk(color) {
   while (1.05 / (luminance() + 0.05) < 4.5) rgb = rgb.map((x) => Math.floor(x * 0.94));
   return "#" + rgb.map((x) => x.toString(16).padStart(2, "0")).join("");
 }
-export function appearance(draft) {
+export function appearance(draft, version = versionFor(draft)) {
   const { source, font, colors } = draft.design;
-  const suggestion = source === "role" ? roleCue(draft.target.title) : channels[source];
+  let suggestion = source === "role" ? roleCue(draft.target.title) : channels[source];
+  if (version === "professional" && source === "company")
+    suggestion = {
+      color: "#854735",
+      font: "editorial",
+      why: "A fine accent rule and serif name give the experience and publication headings room to stand out."
+    };
   const accent = colors[source] || suggestion.color;
   const treatment = treatments[font === "auto" ? suggestion.font : font];
   const name = source === "role" ? draft.target.title : draft.target[source];

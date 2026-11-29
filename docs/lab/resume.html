@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Build a tailored résumé, plain application text, and a separate web profile from work you can show. Read screenshots and edit the results in your browser.">
+  <meta name="description" content="Build a Portfolio or Professional résumé. A job title, posting, task list, or screenshot helps you choose which work to lead with.">
   <meta name="theme-color" content="#153e3d">
   <title>Résumé Machine | Aaron Breitbarth</title>
   <link rel="stylesheet" href="resume/studio.css">
@@ -21,6 +21,18 @@
     </header>
     <div class="examplebar"><p id="draftLabel">Exploring Aaron’s public example</p><div><button class="text-button" id="example">Load public example</button><button class="text-button" id="blank">Start blank</button></div></div>
     <noscript><p>Enable JavaScript to edit a résumé. You can also <a href="../resume/">read the public professional profile</a>.</p></noscript>
+    <section class="version-picker" aria-labelledby="versionTitle" id="versions">
+      <div><h2 id="versionTitle">Résumé version</h2>
+        <div class="version-options" role="group" aria-labelledby="versionTitle">
+          <button type="button" data-version="portfolio" aria-pressed="false"><strong>Portfolio</strong><span>Independent projects, ventures, and online presence</span></button>
+          <button type="button" data-version="professional" aria-pressed="false"><strong>Professional</strong><span>Work experience, publications, and credentials</span></button>
+        </div>
+      </div>
+      <div class="version-advice">
+        <div aria-live="polite" aria-atomic="true"><h3 id="versionVerdict">Job recommendation</h3><p id="versionReason">Enter a job title or duty for a suggestion.</p></div>
+        <label class="check"><input type="checkbox" id="followJob" checked>Follow the job recommendation</label>
+      </div>
+    </section>
     <div class="layout">
       <section class="editor" aria-label="Draft editor">
         <nav class="editor-tabs" aria-label="Editor sections">
@@ -39,6 +51,7 @@
             <label>Company<input id="company" placeholder="Company or organization"></label>
             <label>Recruiter<input id="recruiter" placeholder="Name or recruiting firm"></label>
             <label>Referral source<input id="referral" placeholder="Person, community, event, or publication"></label>
+            <label class="check"><input type="checkbox" id="showTarget">Print the job title and company on my résumé</label>
           </div></details>
           <section class="subsection"><h3>What the brief calls for</h3><div id="matchSummary"></div><div id="matches"></div></section>
         </div>
@@ -49,10 +62,18 @@
             <label>Name<input id="personName" autocomplete="name"></label>
             <label>Application headline<input id="headline" placeholder="Your professional focus"></label>
             <label>Application summary<textarea id="bio" rows="3" placeholder="What do you do, for whom, and with what result?"></textarea></label>
-            <label>Application contact line<input id="contact" placeholder="City · email · phone or professional link"></label>
+            <label>Application contact line<input id="contact" placeholder="City · email · phone"></label>
+            <label>LinkedIn profile<input id="linkedin" inputmode="url" placeholder="linkedin.com/in/your-name"></label>
+            <label>GitHub profile<input id="github" inputmode="url" placeholder="github.com/your-name"></label>
+            <p class="hint" id="profileWarning" role="status" hidden></p>
+            <details><summary>Portfolio introduction</summary><div class="inside">
+              <label>Portfolio headline<input id="portfolioHeadline" placeholder="Uses your application headline when empty"></label>
+              <label>Portfolio summary<textarea id="portfolioBio" rows="3" placeholder="What have you built, and where can someone see it? Leave empty to use your application summary."></textarea></label>
+            </div></details>
             <label>Public headline<input id="webHeadline" placeholder="How you want to be introduced online"></label>
             <label>Public introduction<textarea id="webBio" rows="3" placeholder="What do you make, write, or build?"></textarea></label>
           </div></details>
+          <details id="wordingReview"><summary id="wordingSummary">Review software names and wording</summary><div class="inside" id="wordingList"></div></details>
           <div class="subsection"><div class="section-head"><h3>Evidence bank</h3><button class="primary small" id="addEntry">Add entry</button></div><div id="entries"></div></div>
           <details id="bulkDetails"><summary>Paste a résumé or import evidence</summary><div class="inside">
             <label>Accomplishments<textarea id="cv" rows="5" placeholder="Paste one accomplishment per line. You can edit titles and group them after import."></textarea></label>
@@ -85,10 +106,11 @@
       </section>
       <section class="output" aria-label="Output preview">
         <div class="output-top"><h2>Live preview</h2><span id="included"></span></div>
-        <nav class="mode-tabs" aria-label="Output versions">
+        <nav class="mode-tabs" aria-label="Output formats">
           <button data-mode="human" aria-pressed="true">Designed résumé</button><button data-mode="application" aria-pressed="false">Application text</button><button data-mode="web" aria-pressed="false">Web profile</button>
         </nav>
         <p id="modeNote" class="mode-note"></p>
+        <button type="button" class="inline review-link" id="showWording" hidden>Review wording</button>
         <div class="desk"><iframe id="preview" title="Résumé or profile preview" sandbox="allow-same-origin allow-modals allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe><div class="empty" id="empty" hidden><h3>Your draft starts here</h3><p id="emptyText"></p><button id="goEvidence">Open evidence</button></div></div>
         <div class="export-bar"><button class="primary" id="downloadOutput">Download résumé</button><button id="printOutput">Print / save PDF</button><button id="copyOutput">Copy text</button></div>
       </section>
@@ -106,6 +128,10 @@
     <label>Evidence link <span class="optional">(optional)</span><input id="entryUrl" type="url" placeholder="https://"></label>
     <label>Private source note <span class="optional">(only in your saved draft)</span><input id="entrySource" placeholder="Report, date, or a note about how you checked it"></label>
     <label class="check"><input type="checkbox" id="entryPrivate"> Include in my résumé and application text</label>
+    <label>Résumé versions for this entry<select id="entryAudience">
+      <option value="default" id="defaultAudience">Use the evidence type</option>
+      <option value="both">Both versions</option><option value="portfolio">Portfolio only</option><option value="professional">Professional only</option>
+    </select></label>
     <label class="check"><input type="checkbox" id="entryPublic"> I approve this entry and its link for my public profile</label>
     <div class="dialog-actions"><button type="button" class="text-button danger" id="removeEntry">Remove entry</button><button type="submit" class="primary">Save entry</button></div>
   </form></dialog>

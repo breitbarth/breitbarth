@@ -12,6 +12,9 @@ import {
 } from "./model.mjs";
 import { canExport, filename, renderOutput } from "./documents.mjs";
 import { decodeImage, imageFromTransfer, palette, readScreenshot } from "./images.mjs";
+import { defaultAudience, entryAudience, recommendVersion, versionFor, versions } from "./versions.mjs";
+import { profileURL } from "./profiles.mjs";
+import { wordingChecks } from "./wording.mjs";
 
 const $ = (id) => document.getElementById(id);
 const all = (selector) => [...document.querySelectorAll(selector)];
@@ -50,6 +53,10 @@ const personInputs = {
   headline: "headline",
   bio: "bio",
   contact: "contact",
+  linkedin: "linkedin",
+  github: "github",
+  portfolioHeadline: "portfolioHeadline",
+  portfolioBio: "portfolioBio",
   webHeadline: "webHeadline",
   webBio: "webBio"
 };
@@ -110,6 +117,7 @@ function updateLabel() {
 function syncFields() {
   for (const [id, key] of Object.entries(targetInputs)) $(id).value = draft.target[key];
   for (const [id, key] of Object.entries(personInputs)) $(id).value = draft.person[key];
+  $("showTarget").checked = draft.showTarget;
   $("styleSource").value = draft.design.source;
   $("font").value = draft.design.font;
   for (const id of ["nameSize", "headingSize", "bodySize"]) $(id).value = draft.design[id];
@@ -119,6 +127,83 @@ function lines(raw) {
     .split(/\r?\n/)
     .map((t) => t.replace(/^\s*[-*•▪]\s*/, "").trim())
     .filter(Boolean);
+}
+const audienceName = (audience) => audience === "both" ? "Both résumés" : versions[audience].name;
+
+function paintVersion(result, active) {
+  for (const button of all("[data-version]"))
+    button.setAttribute("aria-pressed", String(button.dataset.version === active));
+  const auto = draft.versionChoice === "auto";
+  $("followJob").checked = auto;
+  const quote = (signal) => "“" + signal.phrase + "”";
+  let heading = "Choose either version";
+  let reason = "";
+  if (result.winner) {
+    heading = "Job suggests " + versions[result.winner].name;
+    const signals = result.matches[result.winner].slice(0, 2);
+    const source = signals.every((s) => s.source === "title") ? "Your title"
+      : signals.every((s) => s.source === "brief") ? "Your brief" : "Your job input";
+    reason = source + " mentions " + signals.map(quote).join(" and ") + ".";
+  } else if (result.mixed) {
+    heading = "Both versions fit";
+    reason = quote(result.matches.portfolio[0]) + " points to Portfolio. " +
+      quote(result.matches.professional[0]) + " points to Professional.";
+  } else {
+    reason = draft.target.title.trim() || draft.target.brief.trim()
+      ? "The wording is broad. Add a duty or a work sample the employer wants."
+      : "Add a job title, posting, task list, or screenshot for a suggestion.";
+  }
+  if (!result.winner && auto) reason += " Professional is the starting view.";
+  if (!auto && result.winner !== active) reason += " Your " + versions[active].name + " choice is active.";
+  if ($("versionVerdict").textContent !== heading) $("versionVerdict").textContent = heading;
+  if ($("versionReason").textContent !== reason) $("versionReason").textContent = reason;
+}
+function paintWording() {
+  const list = $("wordingList");
+  list.replaceChildren();
+  const findings = [];
+  for (const [id, label] of [["headline", "Application headline"], ["bio", "Application summary"],
+    ["portfolioHeadline", "Portfolio headline"], ["portfolioBio", "Portfolio summary"],
+    ["webHeadline", "Public headline"], ["webBio", "Public introduction"]]) {
+    for (const finding of wordingChecks(draft.person[id])) findings.push({ finding, label, id });
+  }
+  for (const entry of draft.evidence)
+    for (const [key, field] of [["title", "entryTitle"], ["detail", "entryDetail"], ["body", "entryBody"]])
+      for (const finding of wordingChecks(entry[key]))
+        findings.push({ finding, label: entry.title || kinds[entry.kind][0], entry, field });
+  for (const { finding, label, id, entry, field } of findings) {
+    const row = node("div", "", "match-line");
+    row.append(node("strong", "“" + finding.original + "” · " + label), node("p", finding.suggestion));
+    const edit = node("button", entry ? "Edit entry" : "Edit wording", "inline");
+    edit.type = "button";
+    edit.addEventListener("click", () => {
+      if (entry) {
+        openEntry(entry);
+        $(field).focus();
+      } else {
+        $("identityDetails").open = true;
+        $(id).closest("details").open = true;
+        $(id).focus();
+      }
+    });
+    row.append(edit);
+    if (finding.url) {
+      const link = node("a", "Publisher");
+      link.href = finding.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      row.append(" · ", link);
+    }
+    list.append(row);
+  }
+  $("wordingSummary").textContent = "Review software names and wording" + (findings.length ? " (" + findings.length + ")" : "");
+  $("showWording").hidden = !findings.length;
+  $("showWording").textContent = "Review wording in your draft (" + findings.length + ")";
+  if (!findings.length) list.append(node("p", "No matches in the built-in list of software names and stock phrases.", "hint"));
+  const invalid = ["linkedin", "github"].filter((service) => draft.person[service] && !profileURL(service, draft.person[service]));
+  $("profileWarning").hidden = !invalid.length;
+  $("profileWarning").textContent = invalid.length ? "Enter a personal profile address for " +
+    invalid.map((s) => s === "linkedin" ? "LinkedIn" : "GitHub").join(" and ") + " to include its link." : "";
 }
 function paintMatches() {
   const extra = lines($("cv").value).map((body) => ({ title: "Pasted evidence", body }));
@@ -180,7 +265,7 @@ function paintEntries() {
     const button = node("button", "", "entry-row");
     button.type = "button";
     const usage =
-      [e.inApplication ? "Application" : "", e.isPublic ? "Public" : ""]
+      [e.inApplication ? audienceName(entryAudience(e)) : "", e.isPublic ? "Public profile" : ""]
         .filter(Boolean)
         .join(" + ") || "Draft only";
     button.append(
@@ -209,8 +294,8 @@ function setAccent(color) {
   markChanged();
   refresh();
 }
-function paintDesign() {
-  const a = appearance(draft),
+function paintDesign(version) {
+  const a = appearance(draft, version),
     source = draft.design.source;
   $("cueNote").textContent =
     cues[source] +
@@ -226,12 +311,12 @@ function paintDesign() {
   $("typeNote").textContent = a.treatment.label + ". " + a.treatment.note;
   paintSwatches($("swatches"), draft.design.palettes[source] || [], a.accent, setAccent);
 }
-function paintOutput() {
-  const n = selectedEntries(draft, mode).length,
-    ready = canExport(draft, mode),
+function paintOutput(recommendation, active) {
+  const n = selectedEntries(draft, mode, active).length,
+    ready = Boolean(draft.person.name.trim() && n),
     frame = $("preview");
   $("included").textContent = n + " " + (n === 1 ? "entry" : "entries");
-  $("modeNote").textContent = modes[mode].note;
+  $("modeNote").textContent = mode === "web" ? modes.web.note : versions[active].name + " · " + modes[mode].note;
   $("downloadOutput").textContent = modes[mode].download;
   $("printOutput").hidden = mode !== "human";
   for (const id of ["downloadOutput", "copyOutput", "printOutput"]) $(id).disabled = !ready;
@@ -246,19 +331,23 @@ function paintOutput() {
       ? "Add your name and choose the evidence you want in this version."
       : mode === "web"
       ? "Approve an evidence entry for your public profile to see it here."
-      : "Include at least one evidence entry in your application to see it here.";
+      : "Choose an evidence entry for " + versions[active].name + " or both résumés to see it here.";
     return;
   }
-  latestOutput = renderOutput(draft, mode);
+  latestOutput = renderOutput(draft, mode, recommendation);
   if (frame.getAttribute("srcdoc") !== latestOutput.html) frame.srcdoc = latestOutput.html;
-  frame.title = modes[mode].label + " preview";
+  frame.title = (mode === "web" ? "" : versions[active].name + " · ") + modes[mode].label + " preview";
 }
 function refresh() {
   clearTimeout(renderTimer);
+  const recommendation = recommendVersion(draft.target);
+  const active = versionFor(draft, recommendation);
   updateLabel();
-  paintDesign();
+  paintVersion(recommendation, active);
+  paintWording();
+  paintDesign(active);
   paintMatches();
-  paintOutput();
+  paintOutput(recommendation, active);
 }
 function soon() {
   clearTimeout(renderTimer);
@@ -325,6 +414,8 @@ function openEntry(e = null) {
     $(id).value = v[key];
   $("entryBody").placeholder = entryHints[v.kind];
   $("entryPrivate").checked = v.inApplication;
+  $("entryAudience").value = v.resumeAudience || "default";
+  syncEntryAudience();
   $("entryPublic").checked = v.isPublic;
   $("removeEntry").hidden = !e;
   $("entryUrl").setCustomValidity("");
@@ -336,8 +427,14 @@ for (const [key, labels] of Object.entries(kinds)) {
   option.value = key;
   $("entryKind").append(option);
 }
+function syncEntryAudience() {
+  $("defaultAudience").textContent = "By evidence type · " + audienceName(defaultAudience($("entryKind").value));
+  $("entryAudience").disabled = !$("entryPrivate").checked;
+}
+$("entryPrivate").addEventListener("change", syncEntryAudience);
 $("entryKind").addEventListener("change", () => {
   $("entryBody").placeholder = entryHints[$("entryKind").value];
+  syncEntryAudience();
 });
 $("entryBody").addEventListener("input", () => $("entryBody").setCustomValidity(""));
 $("entryUrl").addEventListener("input", () => $("entryUrl").setCustomValidity(""));
@@ -363,6 +460,7 @@ $("entryForm").addEventListener("submit", (event) => {
     url: safeLink(rawUrl),
     source: $("entrySource").value.trim(),
     inApplication: $("entryPrivate").checked,
+    resumeAudience: $("entryAudience").value,
     isPublic: $("entryPublic").checked
   });
   if (entryId) {
@@ -429,6 +527,28 @@ for (const [map, group] of [
 }
 for (const button of all("[data-panel]"))
   button.addEventListener("click", () => setPanel(button.dataset.panel));
+for (const button of all("[data-version]"))
+  button.addEventListener("click", () => {
+    draft.versionChoice = button.dataset.version;
+    if (mode === "web") mode = "human";
+    markChanged();
+    refresh();
+  });
+$("showWording").addEventListener("click", () => {
+  setPanel("evidence");
+  $("wordingReview").open = true;
+  $("wordingSummary").focus();
+});
+$("followJob").addEventListener("change", () => {
+  draft.versionChoice = $("followJob").checked ? "auto" : versionFor(draft);
+  markChanged();
+  refresh();
+});
+$("showTarget").addEventListener("change", () => {
+  draft.showTarget = $("showTarget").checked;
+  markChanged();
+  refresh();
+});
 for (const button of all("[data-mode]"))
   button.addEventListener("click", () => {
     mode = button.dataset.mode;
@@ -691,4 +811,6 @@ $("applyImage").addEventListener("click", () => {
       job.dest === "brief" ? "Reviewed text added to the opportunity." : "Reference color applied."
     );
 });
+const requestedVersion = new URLSearchParams(location.search).get("version");
+if (Object.hasOwn(versions, requestedVersion)) draft.versionChoice = requestedVersion;
 setDraft(draft, "example");
