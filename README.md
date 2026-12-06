@@ -1,6 +1,6 @@
 # Aaron Breitbarth
 
-I lead field sales teams and build tools that help them decide where to sell, who to coach, and what to measure. In regional field sales, I led teams of up to 14 and helped launch new territories with survey and construction teams.
+I lead field sales teams and build tools that help them decide where to sell, who to coach, and what to measure. My largest team had 23 people. In regional field sales, I helped launch new territories with survey and construction teams.
 
 **[Try the territory dashboard](https://breitbarth.github.io/breitbarth/lab/territory.html) · [Explore my portfolio](https://breitbarth.github.io/breitbarth/) · [Contact me on LinkedIn](https://www.linkedin.com/in/abreitbarth/)**
 
