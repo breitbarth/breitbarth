@@ -6,6 +6,7 @@
 | --- | --- |
 | Which sales opportunities qualify after a territory filter? | [Use Territory Intelligence](https://breitbarth.github.io/breitbarth/lab/territory.html?area=central) |
 | Which of three mixes is easier to listen to? | [Play Tune the Show](https://breitbarth.github.io/breitbarth/projects/editions/listen/) or [download the Python experiments](editions/technical/README.md) |
+| Can I book GoPost Golf or try it in my shop? | [Guided round and retailer offers](https://breitbarth.github.io/breitbarth/gopost/) |
 | What can I take to a team meeting or use on my own? | [Seven field and community guides](editions/field/README.md) |
 | Which questions can I test on paper? | [Research and design exercises](editions/concepts/README.md) |
 | Which draft exports are identical? | [Writing archive organizer](editions/archive/README.md) |

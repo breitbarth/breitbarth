@@ -6,6 +6,8 @@ I lead field sales teams and build tools that help them decide where to sell, wh
 
 [**Browse my public products, games and research**](docs/projects/README.md) · [Try the projects online](https://breitbarth.github.io/breitbarth/projects/)
 
+[**Book GoPost Golf in St. Peters or ask about a retail sample**](https://breitbarth.github.io/breitbarth/gopost/)
+
 ## Try something I built
 
 ### Territory Intelligence
