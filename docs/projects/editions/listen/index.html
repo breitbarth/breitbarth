@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf6eb">
+  <title>Tune the Show · Aaron Breitbarth</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fbf6eb;
+      --surface: #fffdf8;
+      --ink: #20313a;
+      --muted: #485860;
+      --rule: #d6cbc1;
+      --teal: #105e61;
+      --plum: #69365f;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.05rem/1.6 system-ui, sans-serif; }
+    main { max-width: 46rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2.2rem) 3rem; }
+    nav a, footer a { color: var(--teal); text-underline-offset: .2em; }
+    a:focus-visible, button:focus-visible, audio:focus-visible, input:focus-visible {
+      outline: 3px solid var(--plum); outline-offset: 3px;
+    }
+    header { margin: 2rem 0 1.15rem; }
+    h1, h2, h3, legend { margin: 0; line-height: 1.15; }
+    h1 { color: var(--teal); font: 600 clamp(2.6rem, 8vw, 4.25rem)/1.03 Georgia, serif; letter-spacing: -.045em; }
+    h2, legend { font: 600 1.55rem/1.25 Georgia, serif; }
+    header p { margin: .8rem 0; max-width: 59ch; }
+    .players { border-block: 1px solid var(--rule); }
+    .clip { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 0; }
+    .clip + .clip { border-top: 1px solid var(--rule); }
+    .clip h3 { font-size: 1.05rem; white-space: nowrap; color: var(--plum); }
+    audio { display: block; min-width: 0; width: min(100%, 28rem); }
+    form { margin: 1.9rem 0 1.4rem; }
+    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    .choices { display: flex; flex-wrap: wrap; gap: .5rem; margin: .85rem 0 1rem; }
+    .choices label { background: var(--surface); border: 1px solid var(--rule); border-radius: .3rem; display: inline-flex; align-items: center; gap: .25rem; min-height: 44px; padding: .35rem .75rem; cursor: pointer; }
+    .choices label:has(input:checked) { border-color: var(--plum); box-shadow: inset 0 0 0 1px var(--plum); }
+    input { accent-color: var(--plum); }
+    button { border: 0; border-radius: .3rem; background: var(--teal); color: white; padding: .68rem 1rem; min-height: 44px; font: inherit; font-weight: 650; cursor: pointer; }
+    button:disabled { color: #465157; background: #dbdbd5; cursor: default; }
+    #result { padding: 1rem 1.1rem; border-left: 4px solid var(--plum); background: var(--surface); }
+    #result h2 { color: var(--plum); }
+    #result p { margin: .5rem 0; }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: .5rem .8rem; }
+    dt { font-weight: 700; } dd { margin: 0; }
+    footer { margin: 2rem 0 0; color: var(--muted); }
+    @media (max-width: 32rem) {
+      .clip { display: block; }
+      .clip h3 { margin-bottom: .4rem; }
+      audio { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="Portfolio"><a href="../../">Back to projects</a></nav>
+  <header>
+    <h1>Tune the Show</h1>
+    <p>Which mix would you keep listening to? Play three versions of the same eight-second, computer-generated melody. Follow the higher notes above the two lower tones. Keep your volume steady as you compare.</p>
+  </header>
+  <section class="players" aria-label="Three anonymous audio samples">
+    <div class="clip"><h3 id="clip-a">Mix A</h3><audio controls preload="metadata" aria-labelledby="clip-a" src="a.mp3"><a href="a.mp3">Play Mix A</a></audio></div>
+    <div class="clip"><h3 id="clip-b">Mix B</h3><audio controls preload="metadata" aria-labelledby="clip-b" src="b.mp3"><a href="b.mp3">Play Mix B</a></audio></div>
+    <div class="clip"><h3 id="clip-c">Mix C</h3><audio controls preload="metadata" aria-labelledby="clip-c" src="c.mp3"><a href="c.mp3">Play Mix C</a></audio></div>
+  </section>
+  <form id="comparison" hidden>
+    <fieldset>
+      <legend>Which do you prefer?</legend>
+      <div class="choices">
+        <label><input type="radio" name="preference" value="Mix A"> Mix A</label>
+        <label><input type="radio" name="preference" value="Mix B"> Mix B</label>
+        <label><input type="radio" name="preference" value="Mix C"> Mix C</label>
+        <label><input type="radio" name="preference" value="No preference"> No preference</label>
+      </div>
+    </fieldset>
+    <button id="reveal" type="button" disabled aria-expanded="false" aria-controls="result">Reveal the mixes</button>
+  </form>
+  <noscript><p>Listen to all three clips and choose your favorite.</p>
+    <details><summary>Reveal the mix labels</summary><p>Mix A has a fixed frequency boost. Mix B brings the higher melody forward. Mix C is the original balance.</p></details>
+  </noscript>
+  <section id="result" aria-labelledby="result-heading" hidden>
+    <h2 id="result-heading" tabindex="-1">Inside the mixes</h2>
+    <p id="choice"></p>
+    <dl>
+      <dt>Mix A</dt><dd>A fixed frequency boost centered at 2,500 hertz. The practice notes sit well below it, so the change may sound subtle.</dd>
+      <dt>Mix B</dt><dd>The isolated higher melody was raised four decibels before the whole mix was loudness-matched.</dd>
+      <dt>Mix C</dt><dd>The original balance between the melody and the two lower tones, adjusted to the same target loudness.</dd>
+    </dl>
+    <p>Did the mix you preferred also make the melody easiest to follow? Those can be two different answers.</p>
+  </section>
+  <footer>A listening experiment by Aaron Breitbarth. <a href="../technical/tune-the-show.zip" download>Download the offline experiment</a>.</footer>
+</main>
+<script>
+  const players = [...document.querySelectorAll("audio")];
+  for (const player of players) {
+    player.addEventListener("play", () => {
+      for (const other of players) {
+        if (other !== player) other.pause();
+      }
+    });
+  }
+  const comparison = document.getElementById("comparison");
+  const reveal = document.getElementById("reveal");
+  const result = document.getElementById("result");
+  function showChoice() {
+    const choice = comparison.elements.preference.value;
+    document.getElementById("choice").textContent = choice === "No preference"
+      ? "You chose no preference."
+      : "Your preference was " + choice + ".";
+  }
+  comparison.hidden = false;
+  comparison.addEventListener("change", () => {
+    reveal.disabled = false;
+    if (!result.hidden) showChoice();
+  });
+  reveal.addEventListener("click", () => {
+    result.hidden = !result.hidden;
+    reveal.setAttribute("aria-expanded", String(!result.hidden));
+    reveal.textContent = result.hidden ? "Reveal the mixes" : "Hide the mix labels";
+    if (!result.hidden) {
+      showChoice();
+      document.getElementById("result-heading").focus();
+    }
+  });
+</script>
+</body>
+</html>

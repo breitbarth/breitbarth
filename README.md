@@ -4,6 +4,8 @@ I lead field sales teams and build tools that help them decide where to sell, wh
 
 **[Try the territory dashboard](https://breitbarth.github.io/breitbarth/lab/territory.html) · [Explore my portfolio](https://breitbarth.github.io/breitbarth/) · [Contact me on LinkedIn](https://www.linkedin.com/in/abreitbarth/)**
 
+[**Browse my public products, games and research**](docs/projects/README.md) · [Try the projects online](https://breitbarth.github.io/breitbarth/projects/)
+
 ## Try something I built
 
 ### Territory Intelligence

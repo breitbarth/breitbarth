@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Writing archive organizer | Aaron Breitbarth</title><meta name="description" content="If a folder of writing exports has accumulated several copies of the same revision, this utility creates a new archive and a manifest. Every selected regular file ge"><link rel="stylesheet" href="../../editions.css"></head><body><nav aria-label="Portfolio"><a href="../../">Project explorer</a><a href="../../../">Aaron Breitbarth</a></nav><main><h1 id="writing-archive-organizer">Writing archive organizer</h1>
+<p>If a folder of writing exports has accumulated several copies of the same revision, this utility creates a new archive and a manifest. Every selected regular file gets its own entry. Identical content is flagged so you can decide what to keep.</p>
+<p>The public edition adapts Aaron Breitbarth’s writing-export recovery workflow. The Python implementation and examples were prepared with artificial intelligence. It runs on your computer with Python 3.9 or newer and uses only the standard library.</p>
+<h2 id="try-the-sample">Try the sample</h2>
+<p>Download the <a href="writing-archive-organizer.zip" download="">organizer and sample files</a>, unzip the folder and run this from the folder containing the script. You can also <a href="organize.py" download="">inspect the Python source</a>.</p>
+<pre class="text"><code>organize.py
+sample/
+  UTF-8doc_12_rev_3.txt
+  field-note.txt</code></pre>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> organize.py sample writing-sample.zip</span></code></pre></div>
+<p>On Windows, you can use <code>py</code> in place of <code>python3</code>. Open the resulting archive and read <code>manifest.json</code>. The export with the revision number is grouped under document 12, revision 3. The loose field note is placed in the review folder. They have identical contents and each shows a copy count of two. Filenames alone would miss that match.</p>
+<h2 id="use-your-files">Use your files</h2>
+<p>Pass the path to a folder of exports and a new output filename outside that folder. Quote paths containing spaces. The script recognizes the Grammarly text-export naming convention, including numbered download copies. It uses a Secure Hash Algorithm 256-bit digest to identify exact content duplicates. Revision labels come from filenames. The manifest records source paths and the archive contains the original contents, so a real archive may contain private writing. Symbolic links are skipped and an existing output file is protected against overwrite.</p>
+</main><footer><a href="../../">Browse all projects</a> · <a href="https://www.linkedin.com/in/abreitbarth/">Contact Aaron on LinkedIn</a></footer></body></html>

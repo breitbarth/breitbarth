@@ -19,6 +19,10 @@ Curated by Aaron Breitbarth. Build-first: assemble the ingredients, then develop
 | Library | [Intro_to_NLP](https://github.com/breitbarth/Intro_to_NLP) | Historical workshop | This workshop introduces natural language processing through examples. Open it to explore the coursework and its cited sources. |
 | Library | [Repository guide](https://github.com/breitbarth/busywork) | Classified learning archive and upstream references | The archive groups older coursework, workshops, and technical experiments. It credits the original sources and distinguishes them from Aaron’s work. |
 
+## Public product editions
+
+[Browse the project explorer](docs/projects/README.md) for runnable software, the listening test, sales worksheets and research exercises. [Visit the live collection](https://breitbarth.github.io/breitbarth/projects/).
+
 ## Preservation and collaboration
 
 These links trace how the research developed, show worked examples, and record what remains open. Read the contribution or citation guides if you want to add to the work or refer to it elsewhere.

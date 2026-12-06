@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Field-sales opportunity analytics | Aaron Breitbarth</title><meta name="description" content="Decision. Two teams received four opportunities each. Which queue should a manager inspect before assigning more work? Compare attempts, actual contacts, follow-ups "><link rel="stylesheet" href="../../editions.css"></head><body><nav aria-label="Portfolio"><a href="../../">Project explorer</a><a href="../../../">Aaron Breitbarth</a></nav><main><h1 id="field-sales-opportunity-analytics">Field-sales opportunity analytics</h1>
+<p><strong>Decision.</strong> Two teams received four opportunities each. Which queue should a manager inspect before assigning more work? Compare attempts, actual contacts, follow-ups and completed sales for the same set of assignments through Friday, October 9, 2026. This example uses fictional territories and events.</p>
+<p>Run <a href="opportunity-analytics.sql" download="">the SQLite query</a> against an empty database. It defines its sample inside the query and writes nothing. If the SQLite command-line program is installed, run the following from this folder.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sqlite3</span> <span class="at">-header</span> <span class="at">-column</span> :memory: <span class="op">&lt;</span> opportunity-analytics.sql</span></code></pre></div>
+<div class="table-scroll" tabindex="0" aria-label="Scrollable table" role="region"><table>
+<thead>
+<tr class="header">
+<th>Territory</th>
+<th style="text-align: right;">Assigned</th>
+<th style="text-align: right;">Attempted</th>
+<th style="text-align: right;">Contacted</th>
+<th style="text-align: right;">Followed up</th>
+<th style="text-align: right;">Sold</th>
+<th style="text-align: right;">Attempted / assigned</th>
+<th style="text-align: right;">Sold among contacted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>North</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">75%</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr class="even">
+<td>South</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Read the difference.</strong> North has one contacted lead with no recorded follow-up. South has two assignments with no recorded attempt. Those are different queues. A manager can ask the North team whether a customer agreed to another contact, and ask the South team whether the unworked assignments had been available for long enough to act on. The records cannot tell us what either answer will be.</p>
+<p><strong>Check the counts.</strong> N2 has two attempts and contributes one attempted lead. N4’s first attempt falls after the cutoff, so N4 counts only as assigned in this window. The sales conversion denominator contains contacted leads. A territory with zero contacts would show an empty conversion percentage. To inspect individual records, replace the final SELECT with <code>SELECT * FROM lead_flags ORDER BY territory, lead;</code>.</p>
+<p>The demonstration is a new implementation of Aaron Breitbarth’s assignment-to-outcome analysis concept. This small cohort illustrates how to choose a review queue. It provides no estimate of sales lift or of rep or territory quality.</p>
+</main><footer><a href="../../">Browse all projects</a> · <a href="https://www.linkedin.com/in/abreitbarth/">Contact Aaron on LinkedIn</a></footer></body></html>
