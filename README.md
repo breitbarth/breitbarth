@@ -32,7 +32,7 @@ What can you change when you’re inside a system and can only reach part of it?
 
 ### Thought Math
 
-Does a pattern become easier to spot when you change how it’s shown? Try the same pattern as an equation, a sequence, or a picture, then apply it to a new problem.
+Can you grow a square of nine pennies without moving any of them? Make a square of sixteen, point to the seven new pennies, then try the idea on a rectangle.
 
 [Try Thought Math](https://breitbarth.github.io/breitbarth/lab/representation.html) · [Read the research](thought-math/README.md)
 

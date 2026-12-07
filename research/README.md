@@ -6,7 +6,7 @@ Exploratory research notes connecting representation, incentives, feedback and s
 - [Social Cymatics](social-cymatics.md)
 - [Human Solvency and Resource Revaluation](human-solvency.md)
 - [Embedded Systems Intervention](embedded-systems-intervention.md)
-- [Thought Math](../thought-math/README.md)
+- [Thought Math](../thought-math/README.md) asks what a learner can see in a square of pennies that they might miss in an equation.
 
 Each note distinguishes analogy, proposed mechanism and empirical test. Commercial and confidential research is excluded.
 

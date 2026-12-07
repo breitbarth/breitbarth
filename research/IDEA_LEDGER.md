@@ -3,6 +3,8 @@
 Maintained for Aaron Anthony Breitbarth. This is a durable record of recovered discussion themes, examples and proposed investigations, not a transcript or proof of novelty. Dates identify recovered discussions, not independently verified priority. AI-assisted synthesis; preserve original author contributions and distinguish later suggestions.
 
 ## Thought Math (September 4 and October 2, 2026)
+In the current lesson, nine pennies grow into a square of sixteen. A learner can point to the seven new pennies, then use the same border idea on a rectangle.
+
 Question: which relationships survive translation across sensory representations, and which become easier or harder to notice? Example: 3 × 4 as notation, three groups of four, rhythm, tactile objects and narrative. Test independent novel-problem transfer, hidden relationship discovery or improved questions, rather than merely correct repetition or preference. AI might discover valid mathematics without supplying human-usable conceptual handles. See [research framework](../thought-math/README.md) and [example laboratory](../docs/lab/representation.html). Proposed next step: compare matched representations with consenting adults.
 
 ## Social Cymatics (June 12 and November 18, 2026 discussions)

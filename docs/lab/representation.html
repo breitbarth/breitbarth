@@ -1,1 +1,105 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thought Math — Insight Laboratory</title><link rel="stylesheet" href="../site.css"><style>.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button[aria-pressed=false]{background:#fffdf7;color:#20594c;border:1px solid #20594c}.stage{min-height:180px;background:#fffdf7;padding:20px;border:1px solid #c9cfc2}.stage svg{display:block;margin:auto}.question{font-size:1.2rem}output{font-weight:bold}</style><nav><a href="../">Home</a> · <a href="../projects/">Projects</a></nav><h1>Thought Math</h1><p><em>Mathematics for the machinery between your ears.</em></p><p>Can changing the form of a relationship make a previously hidden structure visible? Explore, predict, then explain. These are guided illustrations, not validated cognitive assessments.</p><section><h2>01 / The hidden square</h2><p>Consider the sum of successive odd numbers. What happens as you add another?</p><label>Number of terms <input type="range" id="n" min="1" max="9" value="4"> <output id="nval">4</output></label><div class="tabs" id="tabs"><button data-mode="symbolic" aria-pressed="true">Notation</button><button data-mode="spatial" aria-pressed="false">Spatial layers</button><button data-mode="sequence" aria-pressed="false">Sequence</button><button data-mode="language" aria-pressed="false">Language</button></div><div class="stage" id="stage" aria-live="polite"></div><details><summary>Reveal the invariant</summary><p>The first n positive odd numbers sum to n². Each new L-shaped border adds 2n−1 cells, transforming an (n−1) × (n−1) square into an n × n square.</p></details></section><section><h2>02 / Transfer without the diagram</h2><p class="question">The first 12 positive odd numbers sum to what? What is the difference between that total and the sum of the first 11?</p><label>Total <input id="total" type="number"></label><label>Difference <input id="difference" type="number"></label><button id="check">Check prediction</button><p role="status" id="feedback"></p><label>Explain why your rule works<textarea rows="4" placeholder="Describe the preserved relationship in your own words."></textarea></label><p class="note">Your written explanation is not automatically scored or transmitted.</p></section><section><h2>03 / Beyond computation</h2><p>Try to translate your explanation into another form. Which representation made the relationship obvious? Which details were irrelevant? Could a new representation expose a different invariant?</p><p><a href="https://github.com/breitbarth/breitbarth/tree/main/thought-math">Research thesis and experiment protocol</a></p></section><footer>Original project direction: Aaron Anthony Breitbarth. AI-assisted implementation. No data stored or transmitted.</footer><script>const el=id=>document.getElementById(id);let mode='symbolic';function render(){const n=Number(el('n').value);el('nval').value=n;const odds=Array.from({length:n},(_,i)=>2*i+1);let html='';if(mode==='symbolic')html='<p class="question">'+odds.join(' + ')+' = '+n*n+'</p>';if(mode==='sequence')html='<p>Terms: '+odds.join(', ')+'</p><p>Running totals: '+odds.map((_,i)=>(i+1)**2).join(', ')+'</p>';if(mode==='language')html='<p>Start with one tile. Add three tiles around it, then five, then seven. Each new border wraps the previous square along two sides, sharing one corner. Current total: '+n*n+' tiles.</p>';if(mode==='spatial'){const colors=['#20594c','#b86a31','#547a99','#94759a'];let cells='';for(let y=0;y<n;y++)for(let x=0;x<n;x++){const layer=Math.max(x,y);cells+='<rect x="'+(x*30+4)+'" y="'+(y*30+4)+'" width="27" height="27" rx="2" fill="'+colors[layer%4]+'"/>'}html='<svg viewBox="0 0 '+(n*30+8)+' '+(n*30+8)+'" width="280" role="img" aria-label="'+n+' by '+n+' square constructed from successive L-shaped borders">'+cells+'</svg><p>'+n+' × '+n+' = '+n*n+' tiles</p>'}el('stage').innerHTML=html;for(const b of el('tabs').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode))}el('tabs').onclick=e=>{if(e.target.dataset.mode){mode=e.target.dataset.mode;render()}};el('n').oninput=render;el('check').onclick=()=>{const a=el('total').value,b=el('difference').value;el('feedback').textContent=!a||!b?'Enter both predictions.':Number(a)===144&&Number(b)===23?'Correct. Now explain why the difference equals the next odd number.':'Not both correct yet. Consider the two successive square totals and their difference.'};render()</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thought Math — Grow a penny square</title>
+<link rel="stylesheet" href="../site.css">
+<style>
+.views{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.views button[aria-pressed=false]{background:white;color:#20594c;border:1px solid #20594c}
+.stage{padding:1rem;border:1px solid var(--rule)}
+.stage svg{display:block;margin:auto}
+summary{cursor:pointer}
+</style>
+</head>
+<body>
+<nav><a href="../">Home</a> · <a href="../projects/">Projects</a></nav>
+<main>
+<h1>Thought Math</h1>
+<p>Can you make a square bigger without moving a single penny?</p>
+<section>
+<h2>Grow a penny square</h2>
+<p>Make three rows of three pennies, or draw nine dots. Leave them where they are. How many more pennies would you need to make four rows of four? Where would you put them?</p>
+<p>Make a guess, then move the slider from 3 to 4. The pennies with rings are the ones you just added.</p>
+<div id="controls" hidden>
+<label>Pennies along each side <input id="n" type="range" min="1" max="9" value="3"> <output id="nval" for="n">3</output></label>
+<div class="views" id="tabs" role="group" aria-label="Ways to see the same square">
+<button data-mode="spatial" aria-pressed="true">Picture</button>
+<button data-mode="symbolic" aria-pressed="false">Equation</button>
+<button data-mode="sequence" aria-pressed="false">Number pattern</button>
+<button data-mode="language" aria-pressed="false">In words</button>
+</div></div>
+<div id="stage" class="stage" aria-live="polite"><p>To grow from 3 by 3 to 4 by 4, put three pennies beside the old square. Put four along the bottom, including the new corner. You added seven. Now you have sixteen.</p></div>
+<details><summary>Where is the seven in 9 + 7 = 16?</summary>
+<p>Trace the new L-shaped border with your finger. Three pennies down the side and four across the bottom make seven. The old nine stay put. To grow the square again, where would the next nine go?</p>
+<p>Each border has the next odd number of pennies: 1, 3, 5, 7, 9… That’s why adding the first four odd numbers makes a square of sixteen, and adding the first five makes a square of twenty-five.</p></details>
+</section>
+<section><h2>Try it in your head</h2>
+<p>Imagine a square with 12 pennies along each side. How many pennies are in it? How many did you add to grow it from an 11-by-11 square?</p>
+<div id="prediction" hidden>
+<label>Pennies in the whole square <input type="number" id="total"></label>
+<label>Pennies in the new border <input type="number" id="difference"></label>
+<button id="check">Check my guess</button><p id="feedback" role="status"></p></div>
+<noscript><details><summary>Check your guess</summary><p>144 pennies in all. The border adds 11 down the side and 12 along the bottom, for 23.</p></details></noscript>
+</section>
+<section><h2>What if it’s a rectangle?</h2>
+<p>Imagine four rows of five pennies. Grow them into five rows of six. How many pennies do you need to add? Can you count just the new pennies?</p>
+<label>Tell someone how you counted, or write it here.<textarea rows="3"></textarea></label>
+<details><summary>See one way to count</summary><p>Add four pennies down the right side, one beside each old row. Then add six along the bottom. That makes ten. Can you find another way to split that same border?</p></details>
+</section>
+<section><h2>What is Thought Math?</h2><p>Thought Math asks whether seeing the same idea a different way helps you explain it and use it somewhere new. Here, the seven in an equation became a border you could point to. The rectangle gave you another place to try the idea.</p>
+<p>This is a practice lesson. Whether it helps people learn or remember more is a research question. Your answers stay on this page.</p>
+<a href="https://github.com/breitbarth/breitbarth/tree/main/thought-math">Read about the research</a></section>
+</main><footer>Project by Aaron Anthony Breitbarth. Implementation assisted by artificial intelligence.</footer>
+<script>
+const get = id => document.getElementById(id);
+let mode = 'spatial';
+function explain(n) {
+  if (n === 1) return 'One penny makes a square with one penny on each side.';
+  const old = n - 1;
+  return `Start with a ${old}-by-${old} square. Add ${old} down the side and ${n} along the bottom. The new border adds ${2*n-1} pennies. Now you have ${n*n}.`;
+}
+function picture(n) {
+  let dots = '';
+  for (let row = 0; row < n; row++) {
+    for (let col = 0; col < n; col++) {
+      const x = 16 + col * 30, y = 16 + row * 30;
+      const fresh = Math.max(col, row) === n-1;
+      dots += `<circle cx="${x}" cy="${y}" r="12" fill="${fresh ? '#a44e21' : '#235849'}"/>`;
+      if (fresh) dots += `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="white" stroke-width="2"/>`;
+    }
+  }
+  return `<svg width="${Math.min(n*30+2,280)}" viewBox="0 0 ${30*n+2} ${30*n+2}" role="img" aria-label="${explain(n)}">${dots}</svg><p>${n} × ${n} = ${n*n}</p>`;
+}
+function render() {
+  const n = Number(get('n').value);
+  const odds = Array.from({length:n}, (_, i) => 2*i+1);
+  get('nval').value = n;
+  const views = {
+    spatial: () => picture(n),
+    symbolic: () => `<p>${odds.join(' + ')} = ${n*n}</p>`,
+    sequence: () => `<p>New pennies each time: ${odds.join(', ')}.</p><p>Pennies in each square: ${odds.map((_, i) => (i+1)**2).join(', ')}.</p>`,
+    language: () => `<p>${explain(n)}</p>`
+  };
+  get('stage').innerHTML = views[mode]();
+  for (const b of get('tabs').querySelectorAll('button')) b.setAttribute('aria-pressed',String(b.dataset.mode === mode));
+}
+get('tabs').onclick = event => {
+  if (event.target.dataset.mode) { mode = event.target.dataset.mode; render(); }
+};
+get('n').oninput = render;
+get('check').onclick = () => {
+  const a = get('total').value, b = get('difference').value;
+  let feedback;
+  if (!a || !b) feedback = 'Enter both guesses first.';
+  else if (Number(a) !== 144) feedback = 'Count 12 rows of 12 for the whole square.';
+  else if (Number(b) !== 23) feedback = 'Your total is right. Count the new side and bottom, counting the corner once.';
+  else feedback = 'Yes! The square holds 144. The new border has 11 + 12 = 23 pennies.';
+  get('feedback').textContent = feedback;
+};
+get('controls').hidden = false;
+get('prediction').hidden = false;
+render();
+</script>
+</body></html>

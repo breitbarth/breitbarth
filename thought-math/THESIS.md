@@ -1,5 +1,7 @@
 # Working thesis
 
+A learner may know 9 + 7 = 16 and still wonder where the seven comes from. Put nine pennies in three rows. Grow the square to four rows of four. The seven new pennies form a border you can trace. Can recognizing that border help you solve another problem later?
+
 Mathematical objects and truth conditions may be independent of sensory modality while access, discovery and understanding depend on representation. This is a hypothesis and philosophical position, not an established finding.
 
 Can artificial intelligence discover new mathematics and also create representations that expand human mathematical thinking?

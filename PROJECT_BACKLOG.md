@@ -4,7 +4,7 @@ Build-first begins by assembling the ingredients: original questions, examples, 
 
 | Project | Current evidence | Preserved next deliverable | Acceptance check |
 |---|---|---|---|
-| Thought Math | Public thesis and proposed protocol | Representation Laboratory: one relationship in notation, spatial, rhythmic, tactile and narrative forms | Visitor can independently solve a novel relationship |
+| Thought Math | Public penny-square lesson, thesis and proposed study | Explore the border as a picture, equation, number pattern or story. Rhythmic and tactile interfaces are future directions. | Ask learners to explain the border and apply it to a fresh problem |
 | Social Cymatics | Public research note | Python fixed/adaptive-rule simulation with adjustable repetition and structural memory | Reproducible comparison with seed and null model |
 | Tune the Show | Recovered private offline audio prototype; synthetic self-test previously passed | Public clean release after rights review; permissioned three-condition blind listening | Peak/loudness checks; organizer key remains private; no unlicensed recordings |
 | Territory Intelligence | Field sales experience; proposed demo | Synthetic territory dashboard with construction/survey handoffs, assignment and conversion | Reconcile synthetic assignments, sales and denominators; no employer data |
