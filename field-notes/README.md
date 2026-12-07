@@ -27,3 +27,7 @@ Build a workbook or report by town, representative, attempt status and location.
 
 ### Consultative selling
 Ask about current service requirements and constraints, estimate total cost using authorized information, compare like-for-like service terms, confirm the customer's understanding, and follow up. A generalized multi-location business example can compare combined recurring savings without publishing actual account details.
+
+## Design field notes
+
+[What the Postcard Covers](what-the-postcard-covers.md) · December 7, 2026. A paper exercise for testing what happens when glasses cover an advertisement with art.
