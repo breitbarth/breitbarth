@@ -1,19 +1,39 @@
 # Closers
 
-Closers is a muscle-memory drill for delivering a closing line. Every player is a closer.
+A spoken sales-training game for two or more players. Everyone is a closer. The goal is muscle memory: getting comfortable delivering the ask out loud, again and again.
 
-Start at the close. Take the product, price, greeting and connection, discovery, and hesitation as already established. The first player gives a closing line. The next player gives another closing line for the same situation. Nobody answers or reacts to the previous line.
+## How to play
 
-Change at least one detail. A close can sound almost identical to the one before it. An exact repeat does not count.
+Choose products or services and prices that fit your industry for this round. The greeting, connection, discovery, and hesitation have already happened. Start at the close.
 
-## One round
+One player delivers a closing line. The next player delivers a separate close for the same sales situation. Nobody answers the previous closer. Changing just one detail counts. The exact same closing line does not. Keep going around the room, or alternate if there are two of you. In regular play, say your line and pass the turn.
 
-1. Assumptive close — “What name should I put on the $40 tune-up reservation?”
-2. Choice close — “Would you like the Tuesday slot or the Friday slot?”
-3. One-detail variation — “Would you like the Tuesday slot or the Saturday slot?”
-4. Direct close — “Would you like to buy the $40 tune-up?”
-5. Conditional close — “If we can have the bike back by five, will you book the tune-up?”
+## Hear one round
 
-Turns two and three differ by one day. Both count. Turns four and five show another option: ask directly for the sale or make the commitment conditional. Each player starts from the same assumed situation. The labels are here to explain the example.
+For this example only, the shop offers a $40 basic tune-up, a $90 premium tune-up, and a $180 annual maintenance plan.
 
-Players can take turns around a circle. A time limit and outs can be used when someone gets stuck. Three outs and one out are documented variations.
+1. “If I include the premium tune-up, will you sign up for the $180 annual plan?”
+2. “Would Tuesday morning or Friday afternoon work better for the basic tune-up?”
+3. “Would Tuesday morning or Saturday afternoon work better for the basic tune-up?”
+4. “You said you wanted maintenance covered for a year. The plan is $180. Card or cash?”
+
+The third turn counts because one day changed. Read the four lines straight through to hear the rhythm.
+
+## Optional Coach Mode
+
+Say your close first, then name the technique you used and pass the turn. A line can use more than one technique. The last line above summarizes a need, assumes the sale, and offers a payment choice. Naming any one of those moves is enough.
+
+## Technique cards
+
+[Print the six technique cards](closers-technique-cards.pdf). Cut them apart or use the sheet as a reference. For a first trial, leave them face up for players to consult after a turn in Coach Mode. This is a proposed use for the cards. Regular play needs no deck, and nobody has to draw a card.
+
+- **Direct.** Ask plainly for the sale. “Would you like to book the premium tune-up for $90?”
+- **Assumptive.** Move to a booking detail as though the decision to buy has been made. “What name should I put on the reservation?”
+- **Choice.** Offer two specific ways to move forward. “Would Tuesday morning or Friday afternoon work better?”
+- **Summary.** Bring the stated need and the offer together, then ask for the commitment. “You wanted maintenance covered for a year. The annual plan is $180. Shall we set it up?”
+- **Conditional.** Ask for a commitment if a stated condition can be met. “If we can have the car back by five, will you book the tune-up?”
+- **Quid pro quo.** Offer something specific in exchange for a commitment. “If I include the premium tune-up, will you sign up for the $180 annual plan?”
+
+## Timing and outs
+
+A time limit can apply when someone gets stuck. Three outs per closer is a common version, and a one-out variation also exists. Agree on the version before you start.
