@@ -1,16 +1,15 @@
 # Closers
 
-A sales-training game for two or more people. A player hears another person’s phrasing and must find a clear next step that fits. It works with a timer, a facilitator and one fictional product or service.
+Closers closing on closes. One player gives a close. The next changes one detail or tries a different kind of close. Everyone plays a closer.
 
-**The recovered game.** Players take turns, often in a circle. A turn requires a close. A player can keep the previous close and change one detail, or try a different kind of close. A time limit applies when a player is stumped. Three outs per person is common, and a one-out variation also exists. Any product and price can work.
+Pick a product and price. One closer starts. Go around the circle listening to the close immediately before yours. With two players, trade closes back and forth.
 
-**A playable ten-minute trial.** The timings, scoring decisions and end conditions here are proposed facilitation choices. State them before playing.
+## Hear a round
 
-1. Pick a fictional offer. Try a $40 bicycle tune-up with Tuesday and Friday appointments. One volunteer plays the customer; the other players rotate through the seller role. With two people, alternate roles each turn.
-2. The customer gives one cue: “Tuesday might work, but I need my bike back before six.” The active seller has 15 seconds to acknowledge the cue and ask for a specific next step. “I can check that pickup time. Would you like me to check before we book Tuesday?” is a valid soft close.
-3. Give the next player a different cue or ask them to change one detail of the previous close. For example: “If Friday pickup is guaranteed by five, would you like the Friday slot?” Count a pass, timeout or missing request as one out. If the wording is disputed, ask the customer to state the choice they heard, then have the facilitator decide.
-4. Give each player the same number of seller turns within the time available. At three outs a player observes until the debrief. For this trial, compare successful closes per turn among players with at least one turn; ties stand. An explicit refusal ends that scenario. Draw a new one for the next turn.
+1. “Would you like to book the $40 tune-up for Tuesday?”
+2. “Would Friday work better for that tune-up?”
+3. “Should I put you down for Friday morning or Friday afternoon?”
 
-**Debrief.** Ask each person which detail changed their question. Count how many players had a seller turn and where the rules needed explanation. A smoother second round is a measurable game result. Sales outcomes require separate evidence.
+The second closer changes the day. The third keeps Friday and switches to a choice between two times. Each line gives the next closer something to work with.
 
-Aaron Breitbarth’s project includes the turn-taking, close types and outs. The practice scenario, clock settings, tie handling and facilitator rubric were prepared with ChatGPT.
+A time limit applies when someone gets stuck. Three outs per closer is a common version. There is also a one-out variation.
