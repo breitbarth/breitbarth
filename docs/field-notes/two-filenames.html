@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two filenames, how many drafts? | Aaron Breitbarth</title>
+  <meta name="description" content="Run a writing-archive experiment with two sample files. Then add one newline and see what the manifest can still tell you.">
+  <link rel="canonical" href="https://breitbarth.github.io/breitbarth/field-notes/two-filenames.html">
+  <link rel="stylesheet" href="../projects/editions.css">
+  <link rel="alternate" type="application/rss+xml" title="Portfolio field notes" href="feed.xml">
+</head>
+<body>
+<nav aria-label="Main"><a href="index.html">Field Notes</a> <a href="../projects/">Project explorer</a></nav>
+<main>
+<article>
+<h1>Two filenames, how many drafts?</h1>
+<p><time datetime="2026-12-07">December 7, 2026</time> · Writing archive field note</p>
+<p>A writing folder contains <code>UTF-8doc_12_rev_3.txt</code> and <code>field-note.txt</code>. Which one would you open to recover the third revision? The first name gives you a clue. The second looks like a loose note. In this sample both contain exactly the same bytes. Keeping both names preserves something a single “clean” copy would lose: one file arrived with a revision label and the other did not.</p>
+<h2>Try it on two sample files</h2>
+<p><a href="../projects/editions/archive/writing-archive-organizer.zip">Download the organizer and its two fictional exports</a>. Unzip the package and open a terminal in the directory containing <code>organize.py</code>. Use Python 3.9 or newer. On Windows the command can start with <code>py</code>.</p>
+<pre><code>python3 organize.py sample first.zip</code></pre>
+<p>Open <code>manifest.json</code> inside the resulting archive. The two rows have different source paths, matching content digests and a copy count of 2 each. One row points to document 12, revision 3. The loose note is filed for review. The organizer preserves both.</p>
+<h2>Make the smallest change you can see</h2>
+<p>Append a newline to the loose note in the sample folder. Keep the original downloads intact. This command changes the sample copy by exactly one byte, even if your editor normally changes line endings.</p>
+<pre><code>python3 -c "from pathlib import Path; p = Path('sample/field-note.txt'); p.write_bytes(p.read_bytes() + bytes([10]))"
+python3 organize.py sample second.zip</code></pre>
+<p>Open the second manifest. Each file now has a copy count of 1. Read the two notes aloud and you can say the same words. Compare their bytes and they differ. Both answers are right because they answer different questions.</p>
+<p>This run was checked against the public script and fixtures. The archived bytes matched the corresponding inputs before and after the change. Reusing an existing output name was refused. A content match tells you which files agree byte for byte. A revision number in a filename is a label to investigate. Neither identifies who wrote a passage or when they first thought of it.</p>
+<p>For a real recovery project, start by asking which decision you need to make. Are you trying to avoid reading the same bytes twice, or to trace a paragraph as the writer moved it between drafts? The first question has a quick mechanical answer. For the second, keep the paths, compare the text and look for dated evidence.</p>
+<p><a href="../projects/editions/archive/">Organizer, source, and original instructions</a></p>
+<footer><p>Aaron Breitbarth originated the writing-recovery workflow. Artificial intelligence assisted with the public implementation, the sample materials, and this field note. This experiment used only the public synthetic files.</p></footer>
+</article></main></body></html>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>Aaron Breitbarth · Portfolio field notes</title>
+<link>https://breitbarth.github.io/breitbarth/field-notes/</link>
+<description>Exercises and field notes on systems, learning, decisions and preserving work.</description>
+<language>en-us</language>
+<atom:link href="https://breitbarth.github.io/breitbarth/field-notes/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Two filenames, how many drafts?</title><link>https://breitbarth.github.io/breitbarth/field-notes/two-filenames.html</link><guid isPermaLink="true">https://breitbarth.github.io/breitbarth/field-notes/two-filenames.html</guid><description>Run a writing-archive experiment with two sample files. Then add one newline and see what the manifest can still tell you.</description></item>
+<item><title>If a new process saves an hour, who gets the hour?</title><link>https://www.linkedin.com/feed/update/urn:li:activity:7535594899350376448/</link><guid isPermaLink="true">https://www.linkedin.com/feed/update/urn:li:activity:7535594899350376448/</guid><description>A book club saves sixty minutes of calendar checks. Count setup, review and a late correction. Who gets enough time back to read?</description></item>
+<item><title>Where did the hour go?</title><link>https://where-did-the-hour-go.peacefuldaffodil5.chatgpt.site</link><guid isPermaLink="true">https://where-did-the-hour-go.peacefuldaffodil5.chatgpt.site</guid><description>Change the assumptions in the book-club example. Compare the minutes saved with the reading time someone actually gets.</description></item>
+<item><title>Two runs, one green test, two different systems</title><link>https://dev.to/abreitbarth/two-runs-one-green-test-two-different-systems-1e84</link><guid isPermaLink="true">https://dev.to/abreitbarth/two-runs-one-green-test-two-different-systems-1e84</guid><description>Two routes through a graph give the same final score. Take a measurement before the paths meet and test the difference in Python.</description></item>
+<item><title>The Missing Corner</title><link>https://docs.google.com/document/d/1LgPti69m8ZmPucPaJzCq8T49TKzLwvq0LC2KW5v-6y8</link><guid isPermaLink="true">https://docs.google.com/document/d/1LgPti69m8ZmPucPaJzCq8T49TKzLwvq0LC2KW5v-6y8</guid><description>Help a reader grow a square, hide the drawing, then try a rectangle. Includes a ten-minute activity, read-aloud prompts, and an answer key.</description></item>
+</channel></rss>
