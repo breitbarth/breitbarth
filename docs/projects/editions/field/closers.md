@@ -1,15 +1,17 @@
 # Closers
 
-Closers closing on closes. One player gives a close. The next changes one detail or tries a different kind of close. Everyone plays a closer.
+Closers is a muscle-memory drill for delivering a closing line. Every player is a closer.
 
-Pick a product and price. One closer starts. Go around the circle listening to the close immediately before yours. With two players, trade closes back and forth.
+Start at the close. Take the product, price, greeting and connection, discovery, and hesitation as already established. The first player gives a closing line. The next player gives another closing line for the same situation. Nobody answers or reacts to the previous line.
 
-## Hear a round
+Change at least one detail. A close can sound almost identical to the one before it. An exact repeat does not count.
 
-1. “Would you like to book the $40 tune-up for Tuesday?”
-2. “Would Friday work better for that tune-up?”
-3. “Should I put you down for Friday morning or Friday afternoon?”
+## One round
 
-The second closer changes the day. The third keeps Friday and switches to a choice between two times. Each line gives the next closer something to work with.
+1. “Can I book your $40 tune-up for Tuesday morning?”
+2. “Can I book your $40 tune-up for Friday morning?”
+3. “Shall I reserve your $40 tune-up for Friday morning?”
 
-A time limit applies when someone gets stuck. Three outs per closer is a common version. There is also a one-out variation.
+The second player changes only the day. That is a complete turn. The third changes the phrasing. Each line stands on its own as a close.
+
+Players can take turns around a circle. A time limit and outs can be used when someone gets stuck. Three outs and one out are documented variations.
