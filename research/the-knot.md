@@ -29,3 +29,15 @@ Specify a concrete network, permitted operations, measurable state and candidate
 - [Worked examples](EXAMPLES.md): rope, plate and hammer.
 
 Open questions: Which constraints are intrinsic versus imposed? Where are leverage points accessible? When does altering a local rule change the system's future possibilities?
+
+## Try a detour with NetworkX
+
+The [five-point example](examples/knot_detour.py) uses the same one-way paths as the browser lab. Imagine a message starting at A. When D closes, which places can still hear it? Predict what happens if you add a link from C to E, then reverse that link and compare.
+
+Run the following from the repository root with [uv](https://docs.astral.sh/uv/) installed. The script uses [NetworkX](https://github.com/networkx/networkx) to follow the arrows.
+
+```sh
+uv run --script research/examples/knot_detour.py
+```
+
+With D closed, A can still reach B and C. A link from C to E brings E back within reach. Reversing that link leaves E out. This exercise counts reachable places. The browser lab measures how strongly a change travels. The two questions use the same diagram and measure different things.

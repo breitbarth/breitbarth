@@ -1,7 +1,7 @@
 # Thought Math
-Can you make a square bigger without moving a single penny? Make three rows of three. Add three pennies down one side and four along the bottom. Now point to the seven in **9 + 7 = 16**.
+Thought Math asks whether seeing a relationship helps you explain it and use it somewhere new. Its first lesson lets you grow a square of nine pennies into sixteen, then try the same idea on a rectangle.
 
-That is Thought Math in miniature. The equation gives a total. The border gives you something to point at when someone asks why. Can you use the same idea when a rectangle grows? [Try the penny-square lesson](https://breitbarth.github.io/breitbarth/lab/representation.html).
+[Try the penny-square lesson in your browser](https://breitbarth.github.io/breitbarth/lab/representation.html) · [Open the editable Python notebook](experiments/penny_border.py)
 
 A research initiative originated by Aaron Anthony Breitbarth, with AI-assisted drafting. The sensory topology of mathematics was discussed September 4, 2026; the Thought Math working definition was articulated October 2, 2026.
 
@@ -28,3 +28,15 @@ Measure novel-problem accuracy, explanation quality, retention and transfer, not
 ## The interactive lesson
 
 Choose Picture, Equation, Number pattern or In words. Predict the next border, then try growing a rectangle. The earlier multiplication example is preserved in the example ledger. The project asks whether a new representation helps people explain a relationship and use it independently. Learning outcomes have yet to be measured.
+
+### Build on the lesson with marimo
+
+Start with three rows of three. Guess the number of new pennies before revealing the border. Then try two rows of five. Can a rectangle add an even number of pennies? The [notebook](experiments/penny_border.py) lets you change both dimensions and see the answer as marks, words, and an equation.
+
+From the repository root, run the following with [uv](https://docs.astral.sh/uv/) installed. The first run downloads the pinned notebook software. The lesson uses no outside data.
+
+```sh
+uvx marimo@0.26.1 edit --sandbox thought-math/experiments/penny_border.py
+```
+
+[marimo](https://github.com/marimo-team/marimo) supplies the controls and runs the notebook. Aaron Breitbarth originated the Thought Math project and penny-square lesson. The notebook implementation was developed with artificial intelligence assistance.
