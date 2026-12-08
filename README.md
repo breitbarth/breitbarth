@@ -6,7 +6,7 @@ I lead field sales teams and build tools that help them decide where to sell, wh
 
 [**Browse my public products, games and research**](docs/projects/README.md) · [Try the projects online](https://breitbarth.github.io/breitbarth/projects/)
 
-[**Book GoPost Golf in St. Peters or ask about a retail sample**](https://breitbarth.github.io/breitbarth/gopost/)
+**GoPost Golf** is a five-hole soccer golf game I guide in St. Peters, Missouri. [Book a group round](https://breitbarth.github.io/breitbarth/gopost/#round) · [Request a sample for your shop](https://breitbarth.github.io/breitbarth/gopost/#retail)
 
 ## Try something I built
 
