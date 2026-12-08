@@ -3,6 +3,8 @@
 
 Originator: Aaron Breitbarth. Recovered August 10–17, 2026 discussions. AI-assisted organization; this is a reconstructed research note, not a verbatim transcript.
 
+[Try The Knot Laboratory](https://breitbarth.github.io/breitbarth/lab/knot.html). Choose A, then choose B at the same strength. Compare the numbers at D and E to see how far the change travels along each path.
+
 ## Process
 Represent interacting constraints as a configuration of rope. Ask what maintains its shape, how a local movement propagates, and what transformations remain available to an embedded actor.
 

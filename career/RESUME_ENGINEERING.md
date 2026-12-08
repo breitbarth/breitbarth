@@ -19,6 +19,10 @@ Suggested prioritization score = 0.40 role relevance + 0.30 evidence strength + 
 ## Bullet construction
 Action + scope + method + verified result. Example: Led regional field sales operations and delivered 224 sales against a September target of 160 (140% attainment). Verify the metric and period before submission.
 
+## A worked example
+
+Suppose a posting asks for experience coaching new hires. In this fictional example, a manager has onboarding calendars and notes from weekly ride-alongs. Those records support the line “Coached four new hires through their first month with weekly ride-alongs.” A claim that the coaching raised sales would need separate evidence. Save the records privately and keep the wording you can verify.
+
 ## Formatting and quality gate
 - Put the strongest relevant evidence near the top.
 - Use readable typography, consistent dates and clear headings.

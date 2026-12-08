@@ -16,11 +16,17 @@ Explore a fictional sales territory by area and service eligibility. Start in Ce
 
 [Open the Central scenario](https://breitbarth.github.io/breitbarth/lab/territory.html?area=central) · [Open the dashboard](https://breitbarth.github.io/breitbarth/lab/territory.html) · [View the source](docs/lab/territory.html)
 
+### Thought Reserve
+
+If spending 20 points costs the same in two imaginary worlds, does resting help equally in both? Spend 60 points in each model, then press Rest to see what each rule gives back.
+
+[Try Thought Reserve](https://breitbarth.github.io/breitbarth/lab/reserve.html) · [See the rules in the source](docs/lab/reserve.html)
+
 ### Tune the Show
 
-Listen to different mixes of the same recording to see what makes the singer easier to hear. The Overhear experiment asks whether you’d stay with the song after hearing a missed note.
+Listen to three mixes of the same eight-second melody and pick the one you’d keep playing. Reveal what changed, then ask yourself whether your favorite also made the higher notes easiest to follow.
 
-[Read the Tune the Show listening question](https://gist.github.com/breitbarth/eb8809da0d086c5a84bee8ba3389498c)
+[Play Tune the Show](https://breitbarth.github.io/breitbarth/projects/editions/listen/) · [Read the original listening question](https://gist.github.com/breitbarth/eb8809da0d086c5a84bee8ba3389498c)
 
 ## <img src="docs/assets/curiosity.png" width="30" height="30" alt=""> The Curiosity Cabinet
 
@@ -28,7 +34,7 @@ Listen to different mixes of the same recording to see what makes the singer eas
 
 What can you change when you’re inside a system and can only reach part of it? The note uses a tangled rope to show how one pull can loosen one loop and tighten another.
 
-[Read The Knot](research/the-knot.md)
+[Try The Knot Laboratory](https://breitbarth.github.io/breitbarth/lab/knot.html) · [Read The Knot](research/the-knot.md)
 
 ### Thought Math
 
@@ -78,7 +84,7 @@ Turn a job hunt into a routine you can improve each week. Choose roles, prepare 
 
 Match a job’s requirements to accomplishments you can verify. The guide shows how to rank that evidence and check each claim before you send your résumé.
 
-[Read the résumé guide](career/RESUME_ENGINEERING.md)
+[Try Résumé Machine](https://breitbarth.github.io/breitbarth/lab/resume.html) · [Read the résumé guide](career/RESUME_ENGINEERING.md)
 
 ### Project Template
 
