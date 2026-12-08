@@ -29,6 +29,16 @@ Measure novel-problem accuracy, explanation quality, retention and transfer, not
 
 Choose Picture, Equation, Number pattern or In words. Predict the next border, then try growing a rectangle. The earlier multiplication example is preserved in the example ledger. The project asks whether a new representation helps people explain a relationship and use it independently. Learning outcomes have yet to be measured.
 
+### Watch the seven new pennies
+
+[Watch the nine-second animation](experiments/penny-border.gif). Nine open circles stay still while three filled circles appear down the right side and four across the bottom. The last frame asks what you would add to a two-by-five rectangle.
+
+[Open the Manim scene in Aaron’s fork](https://github.com/breitbarth/manim/blob/example-penny-border/example_scenes/penny_border.py). With Manim Community 0.22.1 installed, run the following from that branch to render your own copy.
+
+```sh
+manim -ql example_scenes/penny_border.py PennyBorder
+```
+
 ### Build on the lesson with marimo
 
 Start with three rows of three. Guess the number of new pennies before revealing the border. Then try two rows of five. Can a rectangle add an even number of pennies? The [notebook](experiments/penny_border.py) lets you change both dimensions and see the answer as marks, words, and an equation.

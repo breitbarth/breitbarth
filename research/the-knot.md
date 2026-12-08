@@ -42,4 +42,8 @@ uv run --script research/examples/knot_detour.py
 
 With D closed, A can still reach B and C. A link from C to E brings E back within reach. Reversing that link leaves E out. This exercise counts reachable places. The browser lab measures how strongly a change travels. The two questions use the same diagram and measure different things.
 
+![Four diagrams compare a message sent from A. With D closed, a C-to-E detour reaches E. The reverse detour does not.](examples/knot-detour.png)
+
+[Open the four-panel drawing in Aaron’s NetworkX fork](https://github.com/breitbarth/networkx/blob/example-directed-detour/examples/basic/plot_directed_detour.py). Run the example with NetworkX and Matplotlib installed to redraw each case.
+
 [Try the related graph drawing fix for the marimo gallery](examples/UPSTREAM.md#make-the-graph-controls-match-the-drawing).
