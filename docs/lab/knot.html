@@ -1,1 +1,102 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Knot Laboratory | Aaron Breitbarth</title><link rel="stylesheet" href="../site.css"><nav><a href="../">← Home</a> · <a href="../projects/">Projects</a> · <a href="../field-notes/">Field Notes</a></nav><main><h1>The Knot Laboratory</h1><p>A simplified network illustration: change a local node and observe downstream influence. This is not a mathematical knot invariant or validated social model.</p><label>Intervention at <select id="node"><option value="0">A — upstream</option><option value="1">B — bridge</option><option value="2">C — branch</option></select></label><label>Intensity <input id="level" type="range" min="0" max="100" value="70"><output id="levelout">70</output></label><svg viewBox="0 0 440 260" role="img" aria-label="Five connected network nodes" id="graph"></svg><div id="values" aria-live="polite"></div><p>One directional propagation pass: A → B and C; B → D; C → D; D → E. Each edge transmits half its upstream value. Contributions add at D.</p></main><script>const xy=[[55,130],[160,55],[160,205],[285,130],[390,130]],edges=[[0,1],[0,2],[1,3],[2,3],[3,4]];function draw(){const v=[0,0,0,0,0];v[+node.value]=+level.value;for(const [a,b] of edges)v[b]+=v[a]*.5;levelout.value=level.value;graph.innerHTML=edges.map(([a,b])=>'<line x1="'+xy[a][0]+'" y1="'+xy[a][1]+'" x2="'+xy[b][0]+'" y2="'+xy[b][1]+'" stroke="#53645d" stroke-width="2"/>').join('')+xy.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="28" fill="#20594c" fill-opacity="'+(.15+.85*Math.min(v[i]/100,1))+'"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="'+(v[i]>50?'white':'#202d2b')+'">'+String.fromCharCode(65+i)+'</text>').join('');values.textContent=v.map((n,i)=>String.fromCharCode(65+i)+': '+n.toFixed(1)).join(' · ')}document.getElementById('node').onchange=document.getElementById('level').oninput=draw;draw()</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Knot Laboratory | Aaron Breitbarth</title>
+  <link rel="stylesheet" href="../site.css">
+  <style>
+    #graph { display:block; width:100%; max-width:36rem; }
+    .reading { font-variant-numeric:tabular-nums; }
+    summary { cursor:pointer; }
+  </style>
+</head>
+<body>
+<nav aria-label="Main"><a href="../">Home</a> · <a href="../projects/">Projects</a> · <a href="../field-notes/">Field notes</a></nav>
+<main>
+  <h1>The Knot Laboratory</h1>
+  <p>Imagine five people passing a message. Try changing who starts it, then close one route and see who can still hear from A. This five-point model lets you follow every step.</p>
+  <section>
+    <h2>How far does a change travel?</h2>
+    <p>Start at A with a strength of 70. Each arrow passes on half the value it receives. Where two paths meet, their values add up.</p>
+    <label>Intervention at
+      <select id="node">
+        <option value="A">A — upstream</option><option value="B">B — bridge</option><option value="C">C — branch</option>
+      </select>
+    </label>
+    <label>Intensity <input id="level" type="range" min="0" max="100" value="70"> <output id="levelout" for="level">70</output></label>
+    <svg id="graph" viewBox="0 0 440 260" role="img" aria-label="Arrows run from A to B and C, from B and C to D, and from D to E.">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#53645d"/></marker></defs>
+      <g id="drawing"></g>
+    </svg>
+    <p id="values" class="reading" aria-live="polite">A: 70.0 · B: 35.0 · C: 35.0 · D: 35.0 · E: 17.5</p>
+    <details><summary>Why do A and B give E the same reading?</summary><p>At a strength of 70, start at A and two paths each bring 17.5 to D. Start at B at the same strength and one path brings 35 to D. Either way, D sends 17.5 to E. Seeing the same result at E tells you too little to know where the change began.</p></details>
+  </section>
+  <section>
+    <h2>Can a message get around a closed point?</h2>
+    <p>This time the message starts at A. Imagine D has closed. Draw one new arrow between C and E on paper. Which way must it point for E to hear the message?</p>
+    <label>Choose a route
+      <select id="route">
+        <option value="open">All five points open</option>
+        <option value="closed">Close D</option>
+        <option value="forward">Close D and add C → E</option>
+        <option value="reverse">Close D and add E → C</option>
+      </select>
+    </label>
+    <noscript><p>The route selector needs JavaScript. Open the explanation below to follow each route on paper.</p></noscript>
+    <p id="reach" class="reading" role="status">A can reach B, C, D and E.</p>
+    <details><summary>Check your reasoning</summary><p>With D closed, A still reaches B and C. An arrow from C to E lets the message reach E. Turn that arrow around and E can send to C, but A still has no way to send to E.</p></details>
+    <p><a href="https://github.com/breitbarth/breitbarth/blob/main/research/examples/knot_detour.py">Read the same experiment in Python with NetworkX</a> · <a href="https://github.com/breitbarth/breitbarth/blob/main/research/the-knot.md">Read Aaron’s original question</a></p>
+  </section>
+</main>
+<script>
+const positions = { A: [55,130], B: [160,55], C: [160,205], D: [285,130], E: [390,130] };
+const links = [["A","B"],["A","C"],["B","D"],["C","D"],["D","E"]];
+const nodePicker = document.getElementById("node");
+const level = document.getElementById("level");
+const routePicker = document.getElementById("route");
+
+function drawLine([from, to]) {
+  const [x1,y1] = positions[from];
+  const [x2,y2] = positions[to];
+  const length = Math.hypot(x2-x1,y2-y1);
+  const dx = 29*(x2-x1)/length;
+  const dy = 29*(y2-y1)/length;
+  return `<line x1="${x1+dx}" y1="${y1+dy}" x2="${x2-dx}" y2="${y2-dy}" stroke="#53645d" stroke-width="2" marker-end="url(#arrow)"/>`;
+}
+
+function showStrength() {
+  const scores = {A:0,B:0,C:0,D:0,E:0};
+  scores[nodePicker.value] = Number(level.value);
+  for (const [from,to] of links) scores[to] += scores[from] / 2;
+  const points = Object.entries(positions).map(([name,[x,y]]) => {
+    const opacity = .15 + .85*scores[name]/100;
+    return `<circle cx="${x}" cy="${y}" r="28" fill="#20594c" fill-opacity="${opacity}"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="${scores[name]>50?'white':'#202d2b'}">${name}</text>`;
+  });
+  document.getElementById("drawing").innerHTML = links.map(drawLine).join("") + points.join("");
+  document.getElementById("levelout").value = level.value;
+  document.getElementById("values").textContent = Object.entries(scores).map(([name,value]) => name + ": " + value.toFixed(1)).join(" · ");
+}
+
+function showReach() {
+  const route = routePicker.value;
+  const paths = route === "open" ? [...links] : links.filter(link => !link.includes("D"));
+  if (route === "forward") paths.push(["C","E"]);
+  if (route === "reverse") paths.push(["E","C"]);
+  const visited = new Set(["A"]);
+  for (const point of visited) {
+    for (const [from,to] of paths) if (from === point) visited.add(to);
+  }
+  visited.delete("A");
+  const places = new Intl.ListFormat("en", {style:"long",type:"conjunction"}).format([...visited]);
+  document.getElementById("reach").textContent = "A can reach " + places + ".";
+}
+
+nodePicker.addEventListener("change", showStrength);
+level.addEventListener("input", showStrength);
+routePicker.addEventListener("change", showReach);
+showStrength();
+showReach();
+</script>
+</body>
+</html>

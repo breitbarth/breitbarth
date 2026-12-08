@@ -6,8 +6,8 @@
 | --- | --- |
 | Which sales opportunities qualify after a territory filter? | [Use Territory Intelligence](https://breitbarth.github.io/breitbarth/lab/territory.html?area=central) |
 | What does rest give back after I spend 60 imaginary points? | [Try Thought Reserve](https://breitbarth.github.io/breitbarth/lab/reserve.html) |
-| How many pennies does it take to grow a square of nine? | [Try the Thought Math lesson](https://breitbarth.github.io/breitbarth/lab/representation.html) |
-| Where does one pull on a network reach? | [Try The Knot Laboratory](https://breitbarth.github.io/breitbarth/lab/knot.html) |
+| How many pennies does it take to grow a square of nine? | [Try the Thought Math lesson](https://breitbarth.github.io/breitbarth/lab/representation.html) · [Change the dimensions in the Python notebook](../../thought-math/experiments/penny_border.py) |
+| Where does one pull on a network reach? | [Try The Knot Laboratory](https://breitbarth.github.io/breitbarth/lab/knot.html) · [Read the five-point NetworkX example](../../research/examples/knot_detour.py) |
 | Which of three mixes is easier to listen to? | [Play Tune the Show](https://breitbarth.github.io/breitbarth/projects/editions/listen/) or [download the Python experiments](editions/technical/README.md) |
 | Can I book GoPost Golf or try it in my shop? | [Guided round and retailer offers](https://breitbarth.github.io/breitbarth/gopost/) |
 | What can I take to a team meeting or use on my own? | [Seven field and community guides](editions/field/README.md) |

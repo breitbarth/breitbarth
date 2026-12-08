@@ -1,6 +1,6 @@
 # Public portfolio
 
-Curated by Aaron Breitbarth. Build-first: assemble the ingredients, then develop deliberately. Status labels describe artifacts, not claims of scientific validation or commercial success.
+Try Aaron Breitbarth’s sales tools, listening experiments, and math lessons. Each entry tells you what you can do today and where to find the work behind it.
 
 | Collection | Project | Evidence | What you’ll find |
 | --- | --- | --- | --- |
@@ -30,4 +30,4 @@ These links trace how the research developed, show worked examples, and record w
 
 [Research collection](research/README.md) · [Idea ledger](research/IDEA_LEDGER.md) · [Worked examples](research/EXAMPLES.md) · [Chronology](research/INTELLECTUAL_HISTORY.md) · [Backlog](PROJECT_BACKLOG.md) · [Contribution guidance](CONTRIBUTING.md) · [Citation guidance](research/CITATION.md).
 
-Demonstrations have not been browser-tested in this review. No new license has been selected. Public visibility is not a claim of original authorship of upstream work.
+The portfolio links each project to its source or research note. The learning archive names the original authors of the workshops and tools it collects.
