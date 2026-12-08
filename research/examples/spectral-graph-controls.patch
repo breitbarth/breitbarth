@@ -1,0 +1,51 @@
+--- a/notebooks/math/spectral_graph_drawing.py
++++ b/notebooks/math/spectral_graph_drawing.py
+@@ -32,7 +32,7 @@
+     to draw graphs, positioning nodes in two dimensions so that the layout
+     reflects the graph's connectivity.
+ 
+-    Given an undirected graph with adjacency matrix $A \in \mathbf{R}^{n 	imes n}$
++    Given an undirected graph with adjacency matrix $A \in \mathbf{R}^{n \times n}$
+     and degree matrix $D = \mathrm{diag}(A \mathbf{1})$, the **Laplacian matrix** is
+ 
+     $$
+@@ -77,14 +77,22 @@
+ 
+ @app.cell(hide_code=True)
+ def _(graph_type, mo):
+-    n_nodes = mo.ui.slider(
+-        start=10,
+-        stop=100,
+-        step=1,
+-        value=30,
+-        label="Number of nodes $n$",
+-        show_value=True,
+-    )
++    if graph_type.value == "grid":
++        n_nodes = mo.ui.slider(
++            steps=[side * side for side in range(4, 11)],
++            value=36,
++            label="Number of grid nodes",
++            show_value=True,
++        )
++    else:
++        n_nodes = mo.ui.slider(
++            start=10,
++            stop=100,
++            step=1,
++            value=10 if graph_type.value == "petersen" else 30,
++            label="Number of nodes $n$",
++            show_value=True,
++        )
+     edge_prob = mo.ui.slider(
+         start=0.02,
+         stop=0.4,
+@@ -96,7 +104,7 @@
+     mo.md(f"""
+     ### Parameters
+ 
+-    {n_nodes}
++    {"The Petersen graph has 10 nodes." if graph_type.value == "petersen" else n_nodes}
+ 
+     {edge_prob if graph_type.value == "random" else ""}
+     """)

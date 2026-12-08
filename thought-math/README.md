@@ -40,3 +40,5 @@ uvx marimo@0.26.1 edit --sandbox thought-math/experiments/penny_border.py
 ```
 
 [marimo](https://github.com/marimo-team/marimo) supplies the controls and runs the notebook. Aaron Breitbarth originated the Thought Math project and penny-square lesson. The notebook implementation was developed with artificial intelligence assistance.
+
+[Read the proposed teaching activity for marimo learn](../research/examples/UPSTREAM.md#teach-the-new-border-in-python).

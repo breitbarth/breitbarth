@@ -41,3 +41,5 @@ uv run --script research/examples/knot_detour.py
 ```
 
 With D closed, A can still reach B and C. A link from C to E brings E back within reach. Reversing that link leaves E out. This exercise counts reachable places. The browser lab measures how strongly a change travels. The two questions use the same diagram and measure different things.
+
+[Try the related graph drawing fix for the marimo gallery](examples/UPSTREAM.md#make-the-graph-controls-match-the-drawing).
