@@ -8,6 +8,12 @@ I lead field sales teams and build tools that help them decide where to sell, wh
 
 **GoPost Golf** is a five-hole soccer golf game I guide in St. Peters, Missouri. [Book a group round](https://breitbarth.github.io/breitbarth/gopost/#round) · [Request a sample for your shop](https://breitbarth.github.io/breitbarth/gopost/#retail)
 
+## Selected writing
+
+- [Skiing can be ‘good medicine’](https://www.army.mil/article/120067/skiing_can_be_good_medicine) — Reporting for the United States Army on adaptive skiing at Joint Base Lewis-McChord.
+- [Bringing Soldiers ‘Back Into the Light’](https://www.army.mil/article/113047/bringing_soldiers_back_into_the_light) — A chaplain talks with veterans about moral injury and coming home.
+- [My articles on DEV Community](https://dev.to/abreitbarth) — How I measured two blockers on one defensive lineman, and how to compare two sales teams with four leads each.
+
 ## Try something I built
 
 ### Territory Intelligence
