@@ -16,6 +16,10 @@ I lead field sales teams and build tools that help them decide where to sell, wh
 
 ## Try something I built
 
+### [Which team would you coach first?](https://coach-territory-check.base44.app/)
+
+Two sales teams have four leads each. Look at both territories and decide which team gets your first coaching conversation.
+
 ### Territory Intelligence
 
 Explore a fictional sales territory by area and service eligibility. Start in Central and see which group drops out when you turn on the eligibility filter.
