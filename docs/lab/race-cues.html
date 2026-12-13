@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Race cues · Compare two lead changes</title>
+<style>
+:root { color-scheme: light; --paper: #faf8f2; --ink: #17251f; --faded: #49594f; --line: #a4aea3; --green: #174638; --orange: #97421c; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0 1.3rem; background: var(--paper); color: var(--ink); font: 1.02rem/1.55 "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif; }
+main { max-width: 58rem; margin: 0 auto; padding: clamp(1.8rem, 6vw, 5.5rem) 0 2rem; }
+header { border-top: .45rem solid var(--green); padding-top: 1rem; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(3rem, 10vw, 6.6rem); line-height: 1; letter-spacing: -.07em; margin-bottom: .75rem; }
+h2 { font-size: 1.55rem; line-height: 1.2; letter-spacing: -.035em; }
+header p { font-size: 1.17rem; max-width: 39rem; }
+fieldset { border: 1px solid var(--line); border-radius: .4rem; margin: 1.8rem 0 1rem; padding: .35rem 1rem .8rem; }
+legend { padding: 0 .3rem; font-weight: 700; }
+.options { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+label { display: inline-flex; min-height: 2.7rem; gap: .65rem; align-items: center; }
+input { width: 1.2rem; height: 1.2rem; accent-color: var(--green); flex-shrink: 0; }
+.help { font-size: .9rem; color: var(--faded); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem), 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
+article { display: flex; flex-direction: column; border: 1px solid var(--line); border-top: .32rem solid var(--green); border-radius: .35rem; padding: clamp(1rem, 2.5vw, 1.6rem); }
+article:nth-child(2) { border-top-color: var(--orange); }
+article h2 { margin-bottom: .6rem; }
+.call { margin-bottom: 1rem; }
+.rhythm { margin-top: auto; font-weight: 650; }
+button { margin-top: .8rem; padding: .7rem 1rem; border: 2px solid var(--green); border-radius: .35rem; color: #fff; background: var(--green); font: inherit; font-weight: 700; cursor: pointer; align-self: flex-start; text-align: start; min-height: 2.85rem; }
+button:hover { background: #0b3025; }
+:focus-visible { outline: .2rem solid #1848ac; outline-offset: .18rem; }
+.feed { border-top: 1px solid var(--line); padding: 1.15rem 0; }
+#history ol { padding-inline-start: 1.6rem; margin-bottom: 0; }
+#history li { padding: .2rem 0; }
+#empty { margin-top: .4rem; }
+footer { padding-top: 1rem; color: var(--faded); font-size: .9rem; }
+@media (forced-colors: active) { article, fieldset, button { border-color: ButtonText; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Race cues</h1>
+<p>What does a lead change feel like? Compare an on-track pass with a pit exit in two moments from a fictional race.</p>
+</header>
+<fieldset>
+<legend>Playback options</legend>
+<div class="options">
+<label><input type="checkbox" id="sound"> Add sound</label>
+<label><input type="checkbox" id="vibration"> Add vibration</label>
+</div>
+<p class="help" id="status" role="status">Each play adds the full call to the text feed. Sound and vibration are optional.</p>
+</fieldset>
+<div class="grid">
+<article aria-labelledby="pass-name">
+<h2 id="pass-name">On-track pass</h2>
+<p class="call" id="pass-call">Lap 12. Mara Vale passes Ivo Chen on the straight and takes the lead.</p>
+<p class="rhythm">Two short pulses</p>
+<button type="button" data-cue="pass">Play on-track pass</button>
+</article>
+<article aria-labelledby="pit-name">
+<h2 id="pit-name">Lead change at pit exit</h2>
+<p class="call" id="pit-call">Lap 24. Ivo Chen takes the lead as Mara Vale exits the pits and rejoins in second.</p>
+<p class="rhythm">One long pulse, then one short</p>
+<button type="button" data-cue="pit">Play pit-exit lead change</button>
+</article>
+</div>
+<section class="feed" aria-labelledby="feed-title">
+<h2 id="feed-title">Text feed</h2>
+<p class="help" id="empty">Play either event to record it here.</p>
+<div id="history" role="log" aria-labelledby="feed-title" aria-live="polite" aria-relevant="additions" aria-atomic="false"><ol id="entries"></ol></div>
+</section>
+<noscript>Both race calls and cue descriptions are printed above. Interactive playback requires JavaScript.</noscript>
+<footer>Independent prototype. The drivers and events are fictional. Aaron Breitbarth directed this prototype. Codex helped build and test it in software. The cues still need testing on a phone.</footer>
+</main>
+<script>
+"use strict";
+const rhythms = { pass: [125, 145, 125], pit: [420, 145, 125] };
+const sound = document.querySelector("#sound");
+const vibration = document.querySelector("#vibration");
+const status = document.querySelector("#status");
+const AudioOutput = window.AudioContext || window.webkitAudioContext;
+let audioContext;
+let generation = 0;
+let activeTones = new Set();
+let soundIssue = "";
+let vibrationIssue = "";
+
+function showOptions() {
+  const details = ["Each play adds the full call to the text feed."];
+  if (!AudioOutput) details.push("This browser does not offer sound playback.");
+  else if (soundIssue) details.push(soundIssue);
+  if (typeof navigator.vibrate !== "function") details.push("This browser does not offer vibration.");
+  else if (vibrationIssue) details.push(vibrationIssue);
+  else if (vibration.checked) details.push("Vibration depends on your device and its settings.");
+  const message = details.join(" ");
+  if (status.textContent !== message) status.textContent = message;
+}
+
+function stopTones() {
+  for (const tone of activeTones) {
+    try { tone.stop(); } catch { /* A scheduled tone may already have ended. */ }
+  }
+  activeTones.clear();
+}
+
+async function playTones(pattern, playNumber) {
+  try {
+    audioContext ||= new AudioOutput();
+    if (audioContext.state !== "running") await audioContext.resume();
+    if (playNumber !== generation || !sound.checked) return;
+    if (audioContext.state !== "running") throw new Error("Audio unavailable");
+    if (soundIssue) { soundIssue = ""; showOptions(); }
+    let when = audioContext.currentTime + .012;
+    pattern.forEach((ms, index) => {
+      const duration = ms / 1000;
+      if (index % 2 === 0) {
+        const tone = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        tone.type = "sine";
+        tone.frequency.value = 450;
+        gain.gain.setValueAtTime(0, when);
+        gain.gain.linearRampToValueAtTime(.075, when + .012);
+        gain.gain.setValueAtTime(.075, when + duration - .012);
+        gain.gain.linearRampToValueAtTime(0, when + duration);
+        tone.connect(gain);
+        gain.connect(audioContext.destination);
+        activeTones.add(tone);
+        tone.onended = () => { activeTones.delete(tone); tone.disconnect(); gain.disconnect(); };
+        tone.start(when);
+        tone.stop(when + duration);
+      }
+      when += duration;
+    });
+  } catch {
+    if (playNumber !== generation) return;
+    soundIssue = "Sound could not start here.";
+    showOptions();
+  }
+}
+
+function playCue(key) {
+  const pattern = rhythms[key];
+  const heading = document.getElementById(key + "-name").textContent;
+  const call = document.getElementById(key + "-call").textContent;
+  const item = document.createElement("li");
+  item.textContent = heading + ". " + call;
+  document.getElementById("empty").hidden = true;
+  document.getElementById("entries").append(item);
+  const playNumber = ++generation;
+  stopTones();
+  if (sound.checked) playTones(pattern, playNumber);
+  if (vibration.checked) {
+    try {
+      vibrationIssue = navigator.vibrate(pattern) ? "" : "The device declined this vibration request.";
+    } catch { vibrationIssue = "Vibration could not start here."; }
+    showOptions();
+  }
+}
+
+sound.disabled = !AudioOutput;
+vibration.disabled = typeof navigator.vibrate !== "function";
+sound.addEventListener("change", () => { generation++; stopTones(); soundIssue = ""; showOptions(); });
+vibration.addEventListener("change", () => {
+  vibrationIssue = "";
+  if (!vibration.checked && typeof navigator.vibrate === "function") {
+    try { navigator.vibrate(0); } catch { /* Playback was already stopped or unavailable. */ }
+  }
+  showOptions();
+});
+document.querySelectorAll("[data-cue]").forEach(button => {
+  button.addEventListener("click", () => playCue(button.dataset.cue));
+});
+showOptions();
+</script>
+</body>
+</html>
