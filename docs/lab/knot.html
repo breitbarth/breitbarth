@@ -171,7 +171,7 @@ function showStrength() {
     names.map(n=>point(n,number(v[n]),v[n]>0,s===n)).join('');
   $('graph').setAttribute('aria-label','Start at '+s+'. A sends to B and C. Both send to D. D sends to E. '+$('values').textContent);
   $('math').textContent=q===0?'Zero strength. No signal travels. Set a higher value to follow a message.':
-    (s==='A'?'D adds the two paths. '+v.B/2+' + '+v.C/2+' = '+v.D+'.':'D gets half of '+q+' from '+s+' alone.')+
+    (s==='A'?'B and C each get '+v.B+' and pass half to D. D adds both amounts. '+v.B/2+' + '+v.C/2+' = '+v.D+'.':'D gets half of '+q+' from '+s+' alone.')+
     ' E gets half of D. '+v.D+' ÷ 2 = '+v.E+'.';
   if(strengthSolved) $('answer').textContent=explain();
   else if($('answer').textContent) $('answer').textContent=hint();
@@ -196,6 +196,9 @@ function showReach() {
     reverse:['E is still quiet.','E → C points away from E. E has no message to send. Try the opposite direction.']
   };
   [$('routeHint').textContent,$('reason').textContent]=feedback[mode];
+  if(detourSolved && !success) {
+    $('reason').textContent=({open:'D is open again.',closed:'There is no detour on this map.',reverse:'E → C points away from E.'})[mode]+' Your earlier solution still counts.';
+  }
   finish();
 }
 function finish() {
