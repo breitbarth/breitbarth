@@ -3,7 +3,7 @@
 
 Originator: Aaron Breitbarth. Recovered August 10–17, 2026 discussions. AI-assisted organization; this is a reconstructed research note, not a verbatim transcript.
 
-[Try The Knot Laboratory](https://breitbarth.github.io/breitbarth/lab/knot.html). Choose A, then choose B at the same strength. Compare the numbers at D and E to see how far the change travels along each path.
+[Try The Knot Laboratory](https://breitbarth.github.io/breitbarth/lab/knot.html). On the first map, keep the intensity the same and switch the sender from A to B or C. Each arrow carries half the sender’s strength. Where paths meet, add the amounts. Can E’s reading tell you who started the message? On the second map, close D and find a way to reach E. Solve both questions to finish.
 
 ## Process
 Represent interacting constraints as a configuration of rope. Ask what maintains its shape, how a local movement propagates, and what transformations remain available to an embedded actor.
@@ -40,7 +40,7 @@ Run the following from the repository root with [uv](https://docs.astral.sh/uv/)
 uv run --script research/examples/knot_detour.py
 ```
 
-With D closed, A can still reach B and C. A link from C to E brings E back within reach. Reversing that link leaves E out. This exercise counts reachable places. The browser lab measures how strongly a change travels. The two questions use the same diagram and measure different things.
+With D closed, A can still reach B and C. A link from C to E brings E back within reach. Reversing that link leaves E out. This exercise matches the browser lab’s second map. A station either hears the message or it doesn’t. Only the first map uses the intensity slider. In [the five puzzles](https://breitbarth.itch.io/the-knot), the little numbers count steps from the sender.
 
 ![Four diagrams compare a message sent from A. With D closed, a C-to-E detour reaches E. The reverse detour does not.](examples/knot-detour.png)
 
