@@ -1,102 +1,258 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Knot Laboratory | Aaron Breitbarth</title>
-  <link rel="stylesheet" href="../site.css">
-  <style>
-    #graph { display:block; width:100%; max-width:36rem; }
-    .reading { font-variant-numeric:tabular-nums; }
-    summary { cursor:pointer; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Knot Laboratory | Aaron Breitbarth</title>
+<link rel="stylesheet" href="../site.css">
+<style>
+*{box-sizing:border-box}
+body{color:#193637;background:#faf6ec;font:17px/1.5 system-ui,sans-serif;margin:auto;padding:22px 24px 46px;max-width:1040px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(2.4rem,6.4vw,4.4rem)}h2{font-size:clamp(1.65rem,4vw,2.25rem)}
+nav,footer,.row,.buttons,.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+nav{font-size:.95rem;border-bottom:1px solid #d0ccbc;padding:0 0 15px}
+a{color:#095d5e;text-underline-offset:4px}
+nav strong{margin-right:auto}header{padding:28px 0 20px}header p{margin:10px 0 0;max-width:68ch;font-size:1.07rem}
+section{border:0;padding:24px 0 26px;border-top:1px solid #d0ccbc;scroll-margin-top:12px}
+.row{justify-content:space-between;gap:10px}
+.tag,.step{font:700 .84rem/1.4 ui-monospace,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase;color:#89501e}
+.step{margin-bottom:6px}.tag{color:#105e61;letter-spacing:.03em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:26px;align-items:start;margin:16px 0}
+.controls{display:grid;gap:12px}
+label{font-size:1rem;font-weight:650;display:block;margin:0}label select{display:block;margin-top:5px}
+input,select,button{font:inherit;max-width:100%;min-height:44px}
+button,select{font-size:1rem;font-weight:650;border:1px solid #7a928c;background:#fffef9;color:#143d3c;padding:8px 13px;border-radius:9px;cursor:pointer}
+select{width:100%}button:hover{background:#ece8d9}button.primary,button[aria-pressed=true]{border-color:#0c5754;background:#105e61;color:white}
+button.primary:hover,button[aria-pressed=true]:hover{background:#0c4749}
+:focus-visible{outline:3px solid #ae461c;outline-offset:4px}
+.buttons{gap:8px}.buttons>*{flex:auto}
+input[type=range]{accent-color:#105e61;margin:0;width:100%;display:block;padding:0;cursor:pointer}
+output{font:700 1.55rem/1.2 ui-monospace,Consolas,monospace;color:#095d5e}
+.small,figcaption,footer{font-size:.94rem;color:#465d5d}
+figure{border:1px solid #bbcfc0;background:#fffef8;border-radius:17px;overflow:hidden;min-width:0}
+svg{display:block;width:100%;height:auto;background:linear-gradient(145deg,#eef6ee,#fff9e9)}
+figcaption{padding:13px 18px;line-height:1.45;border-top:1px solid #d7e0d6}
+figcaption p:first-child{font-weight:700;font-variant-numeric:tabular-nums;color:#163736;margin-bottom:5px}
+.callout{padding:14px 17px;background:#e3f1e8;border-left:4px solid #136558;border-radius:3px 12px 12px 3px}
+.callout p+p{margin-top:6px}
+.quiz{background:#fffdf7;border:1px solid #d6cdbc;padding:16px 18px;display:grid;gap:10px;border-radius:14px}
+.quiz .buttons{justify-content:start}.quiz .buttons>*{flex:initial}
+#answer:empty{display:none}
+#answer,#routeHint{font-weight:600}
+#finish{padding:22px 24px;border:0;border-radius:15px;background:#143d3c;color:#fffced;display:grid;gap:10px}
+#finish .step,#finish a{color:#fbe2a5}#finish .step{margin:0}
+#finish .row{margin-top:5px;justify-content:flex-start}
+footer{margin-top:20px}small{font-size:.9rem} [hidden]{display:none!important}
+@media(max-width:760px){body{padding:16px}header{padding:22px 0}nav strong{width:100%}.layout{grid-template-columns:1fr;gap:14px}section{padding:20px 0}figcaption,.quiz,#finish{padding:14px}.controls{gap:10px}select{padding:9px 6px}.step{font-size:.8rem}.row{gap:5px}}
+@media(max-width:400px){.buttons button{padding:8px 9px}nav{gap:8px 12px}body{padding:12px}output{font-size:1.35rem}}
+@media print{nav,button,.buttons{display:none}section,figure{break-inside:avoid}#finish,#finish .step,#finish a{color:#163736;background:white}}
+</style>
 </head>
 <body>
-<nav aria-label="Main"><a href="../">Home</a> · <a href="../projects/">Projects</a> · <a href="../field-notes/">Field notes</a></nav>
+<nav aria-label="Main"><strong>Aaron Breitbarth</strong><a href="../">Home</a><a href="../projects/">Projects</a><a href="../field-notes/">Field notes</a></nav>
 <main>
-  <h1>The Knot Laboratory</h1>
-  <p>Imagine five people passing a message. Try changing who starts it, then close one route and see who can still hear from A. This five-point model lets you follow every step.</p>
-  <section>
-    <h2>How far does a change travel?</h2>
-    <p>Start at A with a strength of 70. Each arrow passes on half the value it receives. Where two paths meet, their values add up.</p>
-    <label>Intervention at
-      <select id="node">
-        <option value="A">A — upstream</option><option value="B">B — bridge</option><option value="C">C — branch</option>
-      </select>
-    </label>
-    <label>Intensity <input id="level" type="range" min="0" max="100" value="70"> <output id="levelout" for="level">70</output></label>
-    <svg id="graph" viewBox="0 0 440 260" role="img" aria-label="Arrows run from A to B and C, from B and C to D, and from D to E.">
-      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#53645d"/></marker></defs>
-      <g id="drawing"></g>
-    </svg>
-    <p id="values" class="reading" aria-live="polite">A: 70.0 · B: 35.0 · C: 35.0 · D: 35.0 · E: 17.5</p>
-    <details><summary>Why do A and B give E the same reading?</summary><p>At a strength of 70, start at A and two paths each bring 17.5 to D. Start at B at the same strength and one path brings 35 to D. Either way, D sends 17.5 to E. Seeing the same result at E tells you too little to know where the change began.</p></details>
-  </section>
-  <section>
-    <h2>Can a message get around a closed point?</h2>
-    <p>This time the message starts at A. Imagine D has closed. Draw one new arrow between C and E on paper. Which way must it point for E to hear the message?</p>
-    <label>Choose a route
-      <select id="route">
-        <option value="open">All five points open</option>
-        <option value="closed">Close D</option>
-        <option value="forward">Close D and add C → E</option>
-        <option value="reverse">Close D and add E → C</option>
-      </select>
-    </label>
-    <noscript><p>The route selector needs JavaScript. Open the explanation below to follow each route on paper.</p></noscript>
-    <p id="reach" class="reading" role="status">A can reach B, C, D and E.</p>
-    <details><summary>Check your reasoning</summary><p>With D closed, A still reaches B and C. An arrow from C to E lets the message reach E. Turn that arrow around and E can send to C, but A still has no way to send to E.</p></details>
-    <p><a href="https://github.com/breitbarth/breitbarth/blob/main/research/examples/knot_detour.py">Read the same experiment in Python with NetworkX</a> · <a href="https://github.com/breitbarth/breitbarth/blob/main/research/the-knot.md">Read Aaron’s original question</a></p>
-  </section>
+<header><h1>The Knot Laboratory</h1>
+<p>Five stations pass a message. Can you tell where it started? Can you get it to E when D is closed? Solve both questions to finish.</p>
+</header>
+<noscript><p class="callout">Turn on JavaScript to use the controls. On paper, draw A → B, A → C, B → D, C → D and D → E. Try 70 at A and then B. Both give E 17.5. Cross out D. Only the new arrow C → E gets the message through.</p></noscript>
+<section id="strength" aria-labelledby="strengthTitle">
+<div class="row"><div class="step">01 / Strength</div><span class="tag" id="progress">0 of 2 solved</span></div>
+<h2 id="strengthTitle">Can E tell who sent it?</h2>
+<div class="layout">
+<div class="controls">
+<p>Move the slider to set the sender’s strength. Switch from A to B or C without moving the slider again. Watch E and compare the paths.</p>
+<label for="node">Start at
+<select id="node"><option value="A">A · two paths</option><option value="B">B · upper path</option><option value="C">C · lower path</option></select></label>
+<div>
+<div class="row"><label for="level">Intensity (0–100)</label><output id="levelout" for="level" aria-live="off">70</output></div>
+<input id="level" type="range" min="0" max="100" step="1" value="70" aria-describedby="slideTip">
+<p id="slideTip" class="small">Drag, tap the bar or use the arrow keys.</p>
+</div>
+<div class="buttons" role="group" aria-label="Set intensity">
+<button id="low">Set 0</button><button id="mid">Set 70</button><button id="high">Set 100</button>
+</div>
+<p class="small">Each arrow carries half of its sender’s number. Add the incoming amounts where paths meet. A station with no signal shows 0.</p>
+</div>
+<figure>
+<svg id="graph" viewBox="0 0 460 255" role="img" aria-label="A sends to B and C. Both send to D. D sends to E."><g id="drawing"></g></svg>
+<figcaption><p id="values" aria-live="polite" aria-atomic="true">A: 70 · B: 35 · C: 35 · D: 35 · E: 17.5</p><p id="math"></p><p class="small">The ring marks the start. Gold bars show strength out of 100. Read the numbers for exact values.</p></figcaption>
+</figure>
+</div>
+<div class="quiz">
+<strong id="question">If you only know E’s number, can you tell which station started the message?</strong>
+<div class="buttons" role="group" aria-labelledby="question">
+<button id="yes" aria-pressed="false">Yes, I can tell</button><button id="no" aria-pressed="false">No, I need another clue</button>
+</div>
+<p id="answer" role="status"></p>
+<a href="#detour" id="continue" hidden>Try the detour ↓</a>
+</div>
+</section>
+<section id="detour" aria-labelledby="routeTitle">
+<div class="step">02 / Direction</div>
+<h2 id="routeTitle">Get around a closed station.</h2>
+<div class="layout">
+<div class="controls">
+<p>This map starts at A every time. Here you only need an open path to E. The intensity slider belongs to the first map.</p>
+<p>Choose <b>Close D</b>. A closed station can’t send or receive. Now try both new arrows. Which one gets the message to E?</p>
+<label for="route">Try a route
+<select id="route"><option value="open">All stations open</option><option value="closed">Close D</option><option value="forward">Close D and add C → E</option><option value="reverse">Close D and add E → C</option></select></label>
+<div class="callout"><p id="routeHint" role="status"></p><p id="reason"></p><a id="seeEnd" href="#finish" hidden>See what you learned ↓</a></div>
+</div>
+<figure>
+<svg id="routeGraph" viewBox="0 0 460 255" role="img" aria-label="Route from A"><g id="routeDrawing"></g></svg>
+<figcaption><p id="reach" role="status"></p><p id="routeText"></p></figcaption>
+</figure>
+</div>
+</section>
+<section id="finish" aria-labelledby="finishTitle">
+<div aria-live="polite" aria-atomic="true"><div class="step" id="count"></div><h2 id="finishTitle">Two questions to solve</h2></div>
+<p id="takeaway"></p>
+<div class="row"><a id="resume" href="#strength">Back to strength</a><button id="reset">Start over</button></div>
+</section>
 </main>
+<footer><a href="https://breitbarth.itch.io/the-knot">Play the five puzzles</a><a href="https://github.com/breitbarth/breitbarth/blob/main/research/the-knot.md">Read the research note</a><a href="https://github.com/breitbarth/breitbarth/blob/main/research/examples/knot_detour.py">See the route code in Python</a></footer>
 <script>
-const positions = { A: [55,130], B: [160,55], C: [160,205], D: [285,130], E: [390,130] };
-const links = [["A","B"],["A","C"],["B","D"],["C","D"],["D","E"]];
-const nodePicker = document.getElementById("node");
-const level = document.getElementById("level");
-const routePicker = document.getElementById("route");
+'use strict';
+const $ = id => document.getElementById(id);
+const positions = {A:[48,127], B:[167,49], C:[167,206], D:[291,127], E:[412,127]};
+const names = Object.keys(positions);
+const links = ['AB','AC','BD','CD','DE'];
+const number = n => String(n);
+const list = a => a.length < 3 ? a.join(' and ') : a.slice(0,-1).join(', ') + ' and ' + a[a.length-1];
+let strengthSolved = false, detourSolved = false;
 
-function drawLine([from, to]) {
-  const [x1,y1] = positions[from];
-  const [x2,y2] = positions[to];
-  const length = Math.hypot(x2-x1,y2-y1);
-  const dx = 29*(x2-x1)/length;
-  const dy = 29*(y2-y1)/length;
-  return `<line x1="${x1+dx}" y1="${y1+dy}" x2="${x2-dx}" y2="${y2-dy}" stroke="#53645d" stroke-width="2" marker-end="url(#arrow)"/>`;
-}
-
-function showStrength() {
-  const scores = {A:0,B:0,C:0,D:0,E:0};
-  scores[nodePicker.value] = Number(level.value);
-  for (const [from,to] of links) scores[to] += scores[from] / 2;
-  const points = Object.entries(positions).map(([name,[x,y]]) => {
-    const opacity = .15 + .85*scores[name]/100;
-    return `<circle cx="${x}" cy="${y}" r="28" fill="#20594c" fill-opacity="${opacity}"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="${scores[name]>50?'white':'#202d2b'}">${name}</text>`;
-  });
-  document.getElementById("drawing").innerHTML = links.map(drawLine).join("") + points.join("");
-  document.getElementById("levelout").value = level.value;
-  document.getElementById("values").textContent = Object.entries(scores).map(([name,value]) => name + ": " + value.toFixed(1)).join(" · ");
-}
-
-function showReach() {
-  const route = routePicker.value;
-  const paths = route === "open" ? [...links] : links.filter(link => !link.includes("D"));
-  if (route === "forward") paths.push(["C","E"]);
-  if (route === "reverse") paths.push(["E","C"]);
-  const visited = new Set(["A"]);
-  for (const point of visited) {
-    for (const [from,to] of paths) if (from === point) visited.add(to);
+// Sum half the incoming value on each edge, in topological order.
+// Station order follows the diagram. The order of the links does not matter.
+function propagate(source,amount) {
+  const totals = {A:0,B:0,C:0,D:0,E:0};
+  totals[source]=amount;
+  for (const name of names) {
+    for (const [a,b] of links) if (a===name) totals[b]+=totals[a]/2;
   }
-  visited.delete("A");
-  const places = new Intl.ListFormat("en", {style:"long",type:"conjunction"}).format([...visited]);
-  document.getElementById("reach").textContent = "A can reach " + places + ".";
+  return totals;
 }
-
-nodePicker.addEventListener("change", showStrength);
-level.addEventListener("input", showStrength);
-routePicker.addEventListener("change", showReach);
-showStrength();
-showReach();
+function routeState(mode) {
+  const open=mode==='open';
+  const edges=open ? links.slice() : links.filter(e=>!e.includes('D'));
+  if(mode==='forward') edges.push('CE');
+  if(mode==='reverse') edges.push('EC');
+  const seen=new Set(['A']);
+  for (const n of seen) for (const [a,b] of edges) if(n===a) seen.add(b);
+  return {edges,seen,open};
+}
+function arrow(edge,active,added=false) {
+  const [a,b]=edge, [x,y]=positions[a], [X,Y]=positions[b];
+  const cx=added?335:(x+X)/2,cy=added?237:(y+Y)/2;
+  const u=Math.atan2(cy-y,cx-x),v=Math.atan2(Y-cy,X-cx);
+  const sx=x+Math.cos(u)*42,sy=y+Math.sin(u)*42;
+  const tx=X-Math.cos(v)*43,ty=Y-Math.sin(v)*43;
+  const color=added?'#9b4619':active?'#11645f':'#7b8a8d';
+  return '<g stroke="'+color+'" fill="none" stroke-width="'+(added?5:3)+'">'+
+    '<path d="M'+sx+' '+sy+' Q'+cx+' '+cy+' '+tx+' '+ty+'"'+(!active?' stroke-dasharray="6 5"':'')+'/>'+
+    '<path d="M-12 -7 L0 0 L-12 7" transform="translate('+tx+' '+ty+') rotate('+v*180/Math.PI+')" stroke-linejoin="round"/></g>';
+}
+function point(n,word,active,start,closed=false) {
+  const [x,y]=positions[n];
+  const color=closed?'#833d29':active?'#105754':'#fcf9ef';
+  const ink=closed||active?'#fffdf3':'#334947';
+  return '<g transform="translate('+x+' '+y+')" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" fill="'+ink+'">'+
+    (start?'<circle r="42" fill="none" stroke="#9c5016" stroke-width="3"/>':'')+
+    '<circle r="36" fill="'+color+'" stroke="'+(active||closed?color:'#7c9993')+'" stroke-width="2"/>'+
+    '<text y="-5" font-size="24">'+n+'</text><text y="16" font-size="'+(word.length>5?16:19)+'">'+word+'</text>'+
+    (active && Number.isFinite(Number(word))?'<rect x="-18" y="22" width="36" height="4" rx="2" fill="#427872"/><rect x="-18" y="22" width="'+Number(word)*36/100+'" height="4" rx="2" fill="#ffd077"/>':'')+'</g>';
+}
+function showStrength() {
+  const s=$('node').value, q=Number($('level').value);
+  const v=propagate(s,q);
+  $('levelout').value=String(q);
+  $('values').textContent=names.map(n=>n+': '+number(v[n])).join(' · ');
+  $('drawing').innerHTML=links.map(e=>arrow(e,v[e[0]]>0)).join('')+
+    names.map(n=>point(n,number(v[n]),v[n]>0,s===n)).join('');
+  $('graph').setAttribute('aria-label','Start at '+s+'. A sends to B and C. Both send to D. D sends to E. '+$('values').textContent);
+  $('math').textContent=q===0?'Zero strength. No signal travels. Set a higher value to follow a message.':
+    (s==='A'?'D adds the two paths. '+v.B/2+' + '+v.C/2+' = '+v.D+'.':'D gets half of '+q+' from '+s+' alone.')+
+    ' E gets half of D. '+v.D+' ÷ 2 = '+v.E+'.';
+  if(strengthSolved) $('answer').textContent=explain();
+  else if($('answer').textContent) $('answer').textContent=hint();
+}
+function showReach() {
+  const mode=$('route').value, {edges,seen,open}=routeState(mode);
+  const success=!open && seen.has('E');
+  if(success) detourSolved=true;
+  const others=names.filter(n=>n!=='A'&&seen.has(n));
+  $('reach').textContent='A can reach '+list(others)+'.';
+  $('routeDrawing').innerHTML=edges.map(e=>arrow(e,seen.has(e[0]),!links.includes(e))).join('')+
+    names.map(n=>{
+      const closed=n==='D'&&!open;
+      return point(n,closed?'Closed':n==='A'?'Start':seen.has(n)?'Heard':'Quiet',seen.has(n),n==='A',closed);
+    }).join('');
+  $('routeText').textContent='Arrows from '+edges.map(([a,b])=>a+' to '+b).join(', ')+'.';
+  $('routeGraph').setAttribute('aria-label',(open?'All open. ':'D is closed. ')+$('routeText').textContent+' '+$('reach').textContent);
+  const feedback={
+    open:['E hears A through D.','Close D to see what breaks.'],
+    closed:['E goes quiet.','B and C still hear A. Pick an arrow that goes from a station with a message to E.'],
+    forward:['Detour solved. A → C → E.','C heard A and can pass the message to E. Try the other direction to see the difference.'],
+    reverse:['E is still quiet.','E → C points away from E. E has no message to send. Try the opposite direction.']
+  };
+  [$('routeHint').textContent,$('reason').textContent]=feedback[mode];
+  finish();
+}
+function finish() {
+  const total=Number(strengthSolved)+Number(detourSolved);
+  const both=total===2;
+  $('count').textContent=$('progress').textContent=total+' of 2 solved';
+  $('continue').hidden=!strengthSolved;
+  $('continue').href=both?'#finish':'#detour';
+  $('continue').textContent=both?'Lab complete · See what you learned ↓':'Try the detour ↓';
+  $('seeEnd').hidden=!both;
+  $('finishTitle').textContent=both?'Lab complete. You solved both.':!total?'Two questions to solve':strengthSolved?'Now get past D.':'One question left about strength.';
+  $('takeaway').textContent=both?'A, B and C all give E one quarter of the same starting strength. E’s number alone can’t tell you where the message began. With D closed, C → E works because C already heard A. E → C points the wrong way. You can keep testing without losing your result.':
+    !strengthSolved?'Compare A and B at the same intensity. Then answer the question under the first map.':'Leave D closed and find the new arrow that gets A’s message to E.';
+  $('resume').href=strengthSolved?'#detour':'#strength';
+  $('resume').textContent=strengthSolved?'Try the detour':'Back to strength';
+  $('resume').hidden=both;
+}
+function explain() {
+  const q=Number($('level').value);
+  return 'Correct. At intensity '+q+', starting at A, B or C gives E the same reading of '+q/4+'. That number alone can’t identify the sender.';
+}
+function hint() {
+  const q=Number($('level').value);
+  return q?'Try another start without changing the intensity of '+q+'. Does E’s reading change?':'Set a positive intensity. Compare two starting points. Does E’s reading change?';
+}
+function answer(correct) {
+  if(correct) strengthSolved=true;
+  $('yes').setAttribute('aria-pressed',String(!correct));
+  $('no').setAttribute('aria-pressed',String(correct));
+  $('answer').textContent=correct?explain():hint();
+  $('yes').disabled=strengthSolved;
+  $('no').disabled=strengthSolved;
+  finish();
+  if(correct) $('continue').focus();
+}
+function reset() {
+  strengthSolved=detourSolved=false;
+  $('node').value='A';
+  $('level').value='70';
+  $('route').value='open';
+  $('yes').disabled=$('no').disabled=false;
+  $('yes').setAttribute('aria-pressed','false');
+  $('no').setAttribute('aria-pressed','false');
+  $('answer').textContent='';
+  $('continue').hidden=true;
+  showStrength();showReach();
+  $('node').focus();
+  $('strength').scrollIntoView({block:'start'});
+}
+for (const event of ['input','change']) $('level').addEventListener(event,showStrength);
+$('node').addEventListener('change',showStrength);
+$('route').addEventListener('change',showReach);
+for (const [id,n] of [['low',0],['mid',70],['high',100]]) $(id).addEventListener('click',()=>{$('level').value=String(n);showStrength()});
+$('yes').addEventListener('click',()=>answer(false));
+$('no').addEventListener('click',()=>answer(true));
+$('reset').addEventListener('click',reset);
+showStrength();showReach();
 </script>
 </body>
 </html>
