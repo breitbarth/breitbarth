@@ -16,4 +16,6 @@ Before ending a substantive project session, record: original question and date 
 
 ## Documentation-first next steps
 
-The Knot — preserve the rope metaphor and define a worked network example before selecting a simulation. See [research note](research/the-knot.md). Social Cymatics, Thought Math and Thought Reserve examples are indexed in [the example library](research/EXAMPLES.md). Reconcile actual artifact status before starting any new implementation.
+The Knot — the [worked five-station example](research/the-knot.md) now has a [two-question laboratory](https://breitbarth.github.io/breitbarth/lab/knot.html) and a [free five-puzzle game](https://breitbarth.itch.io/the-knot). The first lab map measures strength. The second tests direction. Game numbers count steps. Next, ask a new player to explain why reversing the detour changes who hears A.
+
+Social Cymatics, Thought Math and Thought Reserve examples are indexed in [the example library](research/EXAMPLES.md). Reconcile actual artifact status before starting any new implementation.
