@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The last train to Apricot | The Daily Offering</title>
+<meta name="description" content="A one-minute timetable puzzle and a plain-text invitation you can reuse for your next event.">
+<link rel="stylesheet" href="../../palette.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.075rem/1.55 system-ui,sans-serif}
+main,nav,footer{width:min(42rem,90%);margin:auto}
+nav,footer,.meta{font-size:.92rem;color:var(--muted)}
+nav{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:1rem 0;border-bottom:1px solid var(--rule)}
+a,summary{color:var(--teal);text-underline-offset:.18em;font-weight:650}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--copper);outline-offset:4px}
+h1,h2{font:500 1.8rem/1.1 Georgia,serif;letter-spacing:-.025em;margin:0 0 .7rem}
+h1{font-size:clamp(2.6rem,8vw,4.75rem);max-width:14ch;line-height:1}
+header{padding-top:1.4rem}
+.meta,caption{font-weight:bold;letter-spacing:.06em;color:var(--plum)}
+p{margin:.4rem 0 1rem}
+svg{width:100%;height:auto;display:block;color:var(--teal)}
+.bill{padding:clamp(.7rem,3vw,1.4rem);background:var(--surface);border:1px solid var(--rule);border-top:4px solid var(--teal);border-radius:0 0 .65rem .65rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{font-size:.9rem;padding-bottom:.6rem;text-align:left}
+td,th{text-align:right;padding:.45rem .1rem;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left}
+summary{padding:.75rem 0 .25rem;cursor:pointer;text-decoration:underline}
+details p{margin:.5rem 0}
+section{margin-top:1.7rem}
+blockquote{margin:1rem 0;padding:.6rem 1rem;border-left:4px solid var(--copper);background:var(--surface)}
+footer{margin-top:2rem;padding:1rem 0;border-top:1px solid var(--rule)}
+@media(max-width:26rem){table{font-size:.91rem}td,th{padding:.6rem .03rem}}
+@media print{
+@page{margin:.55in}
+body{font-size:11pt;line-height:1.3;background:white;color:black}
+main,footer{width:100%}nav{display:none}header{padding:0}
+h1{font-size:27pt;max-width:none}h2{font-size:16pt}
+svg{max-height:45pt}p,blockquote,footer,section{margin:.55rem 0}
+.bill,blockquote,footer{padding:.45rem}td,th{padding:.2rem}
+details{display:none}.print-answer{display:block!important}
+footer,.meta{font-size:9pt}a{color:black}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Portfolio"><a href="../">The Daily Offering</a><time datetime="2026-12-16">December 16, 2026</time></nav>
+<main>
+<header>
+<p class="meta">A fictional timetable puzzle</p>
+<h1>The last train to Apricot</h1>
+<p>The parade starts at 10 this morning. Your niece is the whole percussion section. She’s been practicing on your good pans.</p>
+</header>
+<svg viewBox="0 0 640 84" aria-hidden="true" focusable="false" fill="currentColor">
+<circle cx="545" cy="42" r="32" fill="var(--copper)"/>
+<path d="M545 12Q550 0 570 3Q564 14 545 12" />
+<path d="M0 74Q90 10 182 74Q252 36 400 74Q470 26 545 68Q600 38 640 55V78H0Z" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>
+<path d="M112 61h275v6H112zM120 29h72v30h-72zM200 29h72v30h-72zM280 21h43v38h-43zM323 37h42q14 0 14 22h-56zM351 34l-4-17h15l-3 17z" />
+<path stroke="var(--surface)" stroke-width="11" stroke-dasharray="12 10" d="M128 43h57m23 0h57m24-9h26"/>
+<g fill="var(--plum)"><circle cx="134" cy="69" r="8"/><circle cx="178" cy="69" r="8"/><circle cx="214" cy="69" r="8"/><circle cx="258" cy="69" r="8"/><circle cx="301" cy="65" r="12"/><circle cx="331" cy="65" r="12"/><circle cx="367" cy="69" r="8"/></g>
+</svg>
+<div class="bill">
+<p>It takes you eight minutes to walk from Apricot station to the parade. <strong>What’s the latest train you can take and still hear the first beat?</strong></p>
+<table>
+<caption>Plum to Apricot · All times in the morning</caption>
+<thead><tr><th scope="col">Train</th><th scope="col">Leaves</th><th scope="col">Arrives</th></tr></thead>
+<tbody>
+<tr><th scope="row">Local</th><td>9:05</td><td>9:49</td></tr>
+<tr><th scope="row">Express</th><td>9:24</td><td>9:50</td></tr>
+<tr><th scope="row">Flyer</th><td>9:35</td><td>9:54</td></tr>
+</tbody>
+</table>
+<details><summary>Check your answer</summary>
+<p>The 9:24 Express gets you there at 9:58. The Flyer gets you to town before ten, but you reach the parade at 10:02. Two minutes is a long solo.</p></details>
+</div>
+<section>
+<h2>Give somebody those eight minutes</h2>
+<p>Next time you share an event flyer, put the last stretch of the trip in the message, too. Someone reading it aloud or searching their phone later can find the right door without opening an image.</p>
+<blockquote>On [day and date], [event] starts at [time] at [address]. From [stop or parking lot], go [directions] to [entrance]. The distance is [distance]. The step-free route is [verified directions].</blockquote>
+<p>Copy and adapt this freely. If you haven’t checked a route, say so and give the venue’s contact information.</p>
+</section>
+<section>
+<h2>Which door do people miss?</h2>
+<p>If your volunteers spend the first ten minutes of every event giving directions, <a href="https://www.linkedin.com/in/abreitbarth/">talk with Aaron on LinkedIn</a> about rewriting the invitation together.</p>
+</section>
+<p class="print-answer" hidden><strong>Answer</strong> · The 9:24 Express arrives at 9:50. Eight minutes later it’s 9:58. The Flyer puts you at the parade at 10:02.</p>
+</main>
+<footer>Aaron Breitbarth · Created with artificial intelligence assistance. <a href="https://github.com/breitbarth/breitbarth/blob/main/AI_USAGE.md">Development principles</a></footer>
+</body>
+</html>
