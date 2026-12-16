@@ -21,7 +21,18 @@ The third turn counts because one day changed. Read the four lines straight thro
 
 ## Optional Coach Mode
 
-Say your close first, then name the technique you used and pass the turn. A line can use more than one technique. The last line above summarizes a need, assumes the sale, and offers a payment choice. Naming any one of those moves is enough.
+Say your close first, then name the technique you used and pass the turn. If you used more than one technique, naming any one is enough.
+
+### Hear one round in Coach Mode
+
+Same tune-up shop. This time, listen for the technique each player names after their close.
+
+1. “Would you like to book the $90 premium tune-up?” Then: “Direct.”
+2. “Would Tuesday morning or Friday afternoon work better for the premium tune-up?” Then: “Choice.”
+3. “Would Tuesday morning or Saturday afternoon work better for the premium tune-up?” Then: “Choice.”
+4. “You wanted maintenance covered for a year. The plan is $180. Shall we set it up?” Then: “Summary.”
+
+The third turn still counts: one day changed, even though the technique stayed the same. Nobody answers as the customer.
 
 ## Technique cards
 
