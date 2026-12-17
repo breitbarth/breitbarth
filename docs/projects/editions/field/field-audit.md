@@ -8,7 +8,7 @@ Run [the SQLite example](field-audit.sql) in an empty SQLite database. If the co
 sqlite3 -header -column :memory: < field-audit.sql
 ```
 
-Each source contains a **source row identifier**, a **shared record key**, and a **status**. Match on the trimmed key exactly. One row on each side with the same populated status is a match. Blank keys, status differences, missing counterparts and repeated keys get a human-readable finding. A repeated key takes precedence over a possible status match.
+Each source contains a **source row identifier**, a **shared record key**, and a **status**. Match on the trimmed key exactly. One row on each side with the same populated status is a match. An empty status or one containing only spaces, nonbreaking spaces, tabs or line breaks needs review, even when both sides are blank. The output keeps the original text. Blank keys, status differences, missing counterparts and repeated keys get a human-readable finding. A repeated key takes precedence over a possible status match.
 
 | Example | Source rows | Expected review result |
 | --- | --- | --- |

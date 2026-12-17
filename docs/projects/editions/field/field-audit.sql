@@ -28,7 +28,9 @@ decisions AS (
         WHEN sheet_n > 1 OR report_n > 1 THEN 'ambiguous: repeated key'
         WHEN sheet_n = 0 THEN 'report only'
         WHEN report_n = 0 THEN 'sheet only'
-        WHEN sheet_status IS NULL OR report_status IS NULL THEN 'review: missing status'
+        WHEN NULLIF(TRIM(sheet_status, char(9,10,11,12,13,32,160)), '') IS NULL
+          OR NULLIF(TRIM(report_status, char(9,10,11,12,13,32,160)), '') IS NULL
+          THEN 'review: missing status'
         WHEN sheet_status = report_status THEN 'match'
         ELSE 'review: status differs'
     END AS finding
