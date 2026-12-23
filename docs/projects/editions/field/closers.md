@@ -48,3 +48,7 @@ The third turn still counts: one day changed, even though the technique stayed t
 ## Timing and outs
 
 A time limit can apply when someone gets stuck. Three outs per closer is a common version, and a one-out variation also exists. Agree on the version before you start.
+
+## Running a team practice?
+
+The rules and six technique cards above are free. The optional [Closers Trainer Kit](https://breitbarth.itch.io/closers-trainer-kit) adds twelve field situations, seven modes and a printable ten-minute drill.
