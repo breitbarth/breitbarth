@@ -1,5 +1,7 @@
 # Aaron Breitbarth
 
+*U.S. Army veteran · Sales leadership · Business intelligence · Software and product development · Open-source contributor*
+
 I lead field sales teams and build tools that help them decide where to sell, who to coach, and what to measure. My largest team had 23 people. In regional field sales, I helped launch new territories with survey and construction teams.
 
 **[Try the territory dashboard](https://breitbarth.github.io/breitbarth/lab/territory.html) · [Explore my portfolio](https://breitbarth.github.io/breitbarth/) · [Contact me on LinkedIn](https://www.linkedin.com/in/abreitbarth/)**
@@ -7,6 +9,18 @@ I lead field sales teams and build tools that help them decide where to sell, wh
 [**Browse my public products, games and research**](docs/projects/README.md) · [Try the projects online](https://breitbarth.github.io/breitbarth/projects/)
 
 **GoPost Golf** is a five-hole soccer golf game I guide in St. Peters, Missouri. [Book a group round](https://breitbarth.github.io/breitbarth/gopost/#round) · [Request a sample for your shop](https://breitbarth.github.io/breitbarth/gopost/#retail)
+
+## Proof of work
+
+Selected public contributions: reproducible investigations, tests, and reviews that help others improve their projects. These investigations used Codex assistance; each source distinguishes my work from maintainers’ implementations.
+
+- **[Cboard · Accessibility](https://github.com/cboard-org/cboard/issues/2680)** — Issue closed as completed · December 19, 2026. Reported that unavailable communication-board navigation buttons still responded to Enter and Space. Reproduced the behavior in an isolated component, including saving while Space was held. A developer reproduced it, a maintainer assigned the fix, and the issue was closed as completed. Full-app and assistive-technology testing were not part of my reproduction.
+- **[mplsoccer · Sports data reliability](https://github.com/andrewRowlinson/mplsoccer/issues/128)** — Maintainer confirmed fix · December 14, 2026. Helped investigate how missing kickoff times were handled across pandas versions. Tested a proposed workaround offline with synthetic rows, preserving missing and valid times; documented the version I could not test. The maintainer credited both reporters and confirmed a fix.
+- **[Okproof · Software quality and accessibility](https://github.com/okproof/okproof/pull/190)** — Maintainer’s pull request merged · December 23, 2026. Independently tested generated proof reports on a 320-pixel-wide viewport across light, dark and forced-color settings. Checked keyboard navigation, accessible region names and scrolling. The maintainer reproduced the comparison before merging the change. I contributed verification, not the implementation; the full command-line tool and screen readers were outside my test.
+- **[PantryPal · Business logic and data quality](https://github.com/tironiluca/PantryPal/issues/18)** — Issue closed as completed · December 23, 2026. Found a missing regression case for two recipes sharing an ingredient: the shopping list requested 1,030 grams instead of 40. Reproduced it using extracted methods and a simulated database. The maintainer added the example to the acceptance criteria; I did not run the full application.
+- **[Boeing configuration file validator · Numeric precision](https://github.com/Boeing/config-file-validator/issues/762)** — Open report · Candidate fix tested locally. Reproduced a validator accepting an integer one above an external schema’s maximum at the precision boundary. Proposed a Go change and a regression fixture; the full Go test suite passed locally with the change. Project-specific lint and coverage gates remain unverified; the fix has not been accepted upstream.
+
+[Read the proof-of-work collection on my website](https://breitbarth.github.io/breitbarth/#proof-of-work).
 
 ## Selected writing
 
