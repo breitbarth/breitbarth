@@ -5,23 +5,6 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:St. Charles County food stops
 X-WR-TIMEZONE:America/Chicago
 BEGIN:VEVENT
-UID:stcfood-m-20261221@calendar.invalid
-DTSTAMP:20261220T140000Z
-SEQUENCE:1
-DTSTART:20261221T150000Z
-DTEND:20261221T160000Z
-SUMMARY:Mid Rivers Mall | Drive-through groceries
-LOCATION:1600 Mid Rivers Mall\, St. Peters\, MO
-DESCRIPTION:9-10 am Central. Free while supplies last. No personal verific
- ation needed. Arrive by 8:45 am\, leave space and stay in the vehicle. Us
- e the lot between JCPenney and Sears. Check for changes before leaving. S
- t. Louis Area Foodbank 314-292-6262. https://stlfoodbank.org/event/mo-il-
- farm-distribution-mid-rivers-st-charles-county-mo-2-2-2/2026-12-21/
-URL:https://stlfoodbank.org/event/mo-il-farm-distribution-mid-rivers-st-ch
- arles-county-mo-2-2-2/2026-12-21/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:stcfood-d-20261223@calendar.invalid
 DTSTAMP:20261220T140000Z
 SEQUENCE:1
