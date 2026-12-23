@@ -1,10 +1,12 @@
 # Aaron Breitbarth
 
-*U.S. Army veteran · Sales leadership · Business intelligence · Software and product development · Open-source contributor*
+*Sales Leader | Business Intelligence | Software & Product Development | Open-Source Contributor | U.S. Army Veteran*
 
 I lead field sales teams and build tools that help them decide where to sell, who to coach, and what to measure. My largest team had 23 people. In regional field sales, I helped launch new territories with survey and construction teams.
 
-**[Try the territory dashboard](https://breitbarth.github.io/breitbarth/lab/territory.html) · [Explore my portfolio](https://breitbarth.github.io/breitbarth/) · [Contact me on LinkedIn](https://www.linkedin.com/in/abreitbarth/)**
+**[Professional portfolio](https://breitbarth.github.io/breitbarth/) · [Professional profile](https://breitbarth.github.io/breitbarth/resume/) · [Proof of work](https://breitbarth.github.io/breitbarth/#proof-of-work) · [Contact me on LinkedIn](https://www.linkedin.com/in/abreitbarth/)**
+
+[Try the territory dashboard](https://breitbarth.github.io/breitbarth/lab/territory.html). My website is the central collection of professional evidence; this GitHub profile links to selected projects and original discussions.
 
 [**Browse my public products, games and research**](docs/projects/README.md) · [Try the projects online](https://breitbarth.github.io/breitbarth/projects/)
 
